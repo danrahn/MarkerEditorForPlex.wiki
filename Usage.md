@@ -35,7 +35,7 @@ Just like the show itself, you can click on an individual season to dig into the
 
 ![SearchEpisodes](https://user-images.githubusercontent.com/7410989/182744029-b0700053-5717-44f7-be0e-d9b7bc684f5a.png)
 
-In the example above, S03E01 has two markers, with the bold 'Date Added' of the first marker indicates that it's user added/modified. These extra details are only available if [`pureMode`](configuration#puremode) is disabled, and hovering over the marker will give you an exact date with more details. Additionally, if you Ctrl+Click on an episode, all marker tables will be expanded/contracted.
+In the example above, S03E01 has two markers, with the bold 'Date Added' of the first marker indicating that it's user added/modified. These extra details are only available if [`pureMode`](configuration#puremode) is disabled, and hovering over the marker will give you an exact date with more details. Additionally, if you Ctrl+Click on an episode, all marker tables will be expanded/contracted.
 
 ## Adding an Intro Marker
 
@@ -82,17 +82,17 @@ There are several client-side settings that can be configured by clicking on the
 
 ### Server Actions
 
-In the top-left of the settings dialog, there are three icons
+In the top-right of the settings dialog, there are three icons
 
 #### Pause Server
 
-The left-most icon will pause the application (after confirmation). If play it safe (as recommended) and shut down Plex before editing intro markers, but want to continue using Plex after making some edits, you can pause the server, which will disconnect from the Plex database and allow you to safely run Plex without completely shutting down the application. When you want to start editing markers again, simply click Resume:
+The left-most icon will pause the application (after confirmation). If you play it safe (as recommended) and shut down Plex before editing intro markers, but want to continue using Plex after making some edits, you can pause the server, which will disconnect from the Plex database and allow you to safely run Plex without completely shutting down the application. When you want to start editing markers again, simply click Resume:
 
 ![UnpauseServer](https://user-images.githubusercontent.com/7410989/182750041-e0b3a9b2-b5ce-421c-b1a0-12e908d4677e.png)
 
 #### Restart Server
 
-If you want to restart the server (e.g. if you changed `config.json` and want to reload with the new settings), you can click the middle restart icon. After confirmation, the server will disconnect from everything, reload the configuration file, and start fresh.
+If you want to restart the server (e.g. if you changed `config.json` and want to reload with the new settings, or Plex was running at the same time (not recommended) and some new episodes were added), you can click the middle restart icon. After confirmation, the server will disconnect from everything, reload the configuration file, and start fresh.
 
 #### Shutdown Server
 
@@ -113,7 +113,7 @@ As the name implies, enables or disables dark mode. By default, the application 
 
 ### Remember Selected Library
 
-If enabled, will remember the last library you edited so you don't have to select it from the dropdown after every reload.
+If enabled, will remember the last library you selected so you don't have to select it from the dropdown after every reload.
 
 ### Enable Thumbnail Previews
 
