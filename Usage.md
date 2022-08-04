@@ -1,5 +1,7 @@
 # Using Plex Intro Editor
 
+> ⚠️ It's recommended to always back up your database before making any manual edits.
+
 ## Launching the Web App
 
 After following the [installation](installation) and [configuration](configuration) steps, you can launch the
