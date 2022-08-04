@@ -53,7 +53,7 @@ Determines the level of logging to the console, both server- and client-side. Va
 
 ### `features`
 
-A dictionary of toggleable settings, as outlined [below](#featuresettings).
+A dictionary of toggleable settings, as outlined [below](#feature-settings).
 
 ---
 
