@@ -19,3 +19,65 @@ If you don't want to set up `git`, you can download the latest version of the co
 ![image](https://user-images.githubusercontent.com/7410989/182078898-1f140391-5c29-483b-9502-82860060d2b0.png)
 
 After downloaded, simply extract it to the location of your choice.
+
+## Install Node Packages
+
+Before running Plex Intro Editor, additional dependencies must be installed, outlined in [package.json](https://github.com/danrahn/PlexIntroEditor/blob/main/package.json). To install these, open a terminal/command prompt window, navigate to the PlexIntroEditor folder, and run `npm install`.
+
+<details>
+<summary>Click to see Windows commands</summary>
+
+```
+C:\Users\Username>cd Documents\Programming
+
+C:\Users\Username\Documents\Programming>git clone https://github.com/danrahn/PlexIntroEditor.git
+Cloning into 'PlexIntroEditor'...
+remote: Enumerating objects: 1220, done.
+remote: Counting objects: 100% (389/389), done.
+remote: Compressing objects: 100% (243/243), done.
+remote: Total 1220 (delta 249), reused 272 (delta 146), pack-reused 831
+Receiving objects: 100% (1220/1220), 496.45 KiB | 11.03 MiB/s, done.
+Resolving deltas: 100% (808/808), done.
+
+C:\Users\Username\Documents\Programming>cd PlexIntroEditor
+
+C:\Users\Username\Documents\Programming\PlexIntroEditor>npm install
+
+added 110 packages, and audited 111 packages in 2s
+
+7 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+```
+
+</details>
+
+Commands are identical on Linux (and macOS), but a forward slash is used to navigate directories:
+<details>
+<summary>Click to see Linux commands</summary>
+
+```
+username@DESKTOP:~$ cd Documents/Programming
+username@DESKTOP:~/Documents/Programming$ git clone https://github.com/danrahn/PlexIntroEditor.git
+Cloning into 'PlexIntroEditor'...
+remote: Enumerating objects: 1220, done.
+remote: Counting objects: 100% (389/389), done.
+remote: Compressing objects: 100% (243/243), done.
+remote: Total 1220 (delta 249), reused 272 (delta 146), pack-reused 831
+Receiving objects: 100% (1220/1220), 496.45 KiB | 12.11 MiB/s, done.
+Resolving deltas: 100% (808/808), done.
+
+username@DESKTOP:~/Documents/Programming$ cd PlexIntroEditor/
+
+username@DESKTOP:~/Documents/Programming/PlexIntroEditor$ npm install
+
+added 110 packages, and audited 111 packages in 5s
+
+7 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+```
+</details>
