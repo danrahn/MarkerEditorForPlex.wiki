@@ -1,26 +1,38 @@
 # Prerequisites and Downloading the Project
 
-## Prerequisites
+## Pre-built Packages
+
+If you're running a 64-bit Windows OS, you can download the PlexIntroEditor.vX.X.X-win64.zip from the latest [release](https://github.com/danrahn/PlexIntroEditor/releases), and extract the contents to a new folder. If you have been using a previous release, you can overwrite any existing files, as your configuration and backup database won't be affected. From there, just double-click PlexIntroEditor.exe, then move on to the [configuration instructions](configuration).
+
+There are also zipped sources available for use in the steps below if you can't or don't want to use the Windows executable.
+
+## From Source
+
+If you're not running Windows, or want to build the code yourself, you can follow the steps below.
+### Prerequisites
 
 For this application to run, you need to install [Node.js](https://nodejs.org/en/download/). Either the LTS or Current version will work, though LTS is likely to be more stable. Note that this project does have dependencies on native modules (sqlite3), so if during the installation you are prompted to install tools for native modules, you should choose to do so. If you don't have all the prerequisites already installed (e.g. Visual Studio build tools on Windows), the installation process will take some time.
 
-## Download the Project
+### Download the Project
 
 There are two ways to download this project, via `git` (recommended), or a direct .zip download.
 
-### Git
+#### Git
 
 There are multiple ways to use `git` to clone a GitHub project, outlined in GitHub's [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) documentation. Any approach should work, just make a note of where the project is saved on your computer.
 
-### Direct Download
+#### Direct Download
 
 If you don't want to set up `git`, you can download the latest version of the code directly [here](https://github.com/danrahn/PlexIntroEditor/archive/refs/heads/main.zip), or navigate to Code > Download ZIP from the project home page:
 
 ![image](https://user-images.githubusercontent.com/7410989/182078898-1f140391-5c29-483b-9502-82860060d2b0.png)
 
+
+You can also download the zipped source from a specific release on the [releases page](https://github.com/danrahn/PlexIntroEditor/releases).
+
 After downloaded, simply extract it to the location of your choice.
 
-## Install Node Packages
+### Install Node Packages
 
 Before running Plex Intro Editor, additional dependencies must be installed, outlined in [package.json](https://github.com/danrahn/PlexIntroEditor/blob/main/package.json). To install these, open a terminal/command prompt window, navigate to the PlexIntroEditor folder, and run `npm install`.
 

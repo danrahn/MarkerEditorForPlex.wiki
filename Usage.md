@@ -125,6 +125,10 @@ This is a middle ground between the default behavior of displaying thumbnails wh
 
 ![ShowThumbs](https://user-images.githubusercontent.com/7410989/182748772-98baa17b-5a07-4ed1-8837-bfe9694f356d.png)
 
+### Auto Load Thumbnails
+
+If enabled, preview thumbnails will load automatically for the current timestamp after a very brief period of inactivity so that you don't have to press 'Enter' every time you want to view a new thumbnail.
+
 ### Extended Marker Stats
 
 Even if [`extendedMarkerStats`](configuration#extendedmarkerstats) are enabled, you might not care about all the extra information right now. Disabling this will show simpler data in the right column of results, only showing the number of episodes in a show/season instead of full marker statistics:
