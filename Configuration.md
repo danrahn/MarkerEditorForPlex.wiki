@@ -19,6 +19,40 @@ The intro editor's settings are declared in [`config.json`](https://github.com/d
 }
 ```
 
+## First Run
+
+While you can create config.json yourself, the first time the application runs it should detect that config.json is missing and ask if you want to interactively configure Plex Intro Editor.
+
+<details>
+<summary>Click to view example output</summary>
+
+```
+Welcome to Plex Intro Editor! It looks like this is your first run, as config.json
+could not be found. Would you like to go through the first-time setup [y/n]? (default: y): y
+
+During this initial setup, you'll be asked a series of configuration questions. If a default
+is available, it will be provided in parentheses, and pressing 'Enter' will select that value.
+
+If you are asked to provide a path, provide it without quotes or other escaped characters.
+
+For more information about what these settings control, see https://github.com/danrahn/PlexIntroEditor/wiki/Configuration
+
+Press Enter to continue to configuration (Ctrl+C to cancel at any point):
+
+Plex data directory path (default: auto): P:\Plex\Plex Media Server
+Plex database path (default: auto):
+Plex Intro Editor host (default: localhost): 192.168.1.2
+Plex Intro Editor port (default: 3232):
+Server log level (see wiki for available values) (default: Info): DarkVerbose
+Do you want the app to open in the browser automatically [y/n]? (default: y): n
+Do you want to display extended marker statistics [y/n]? (default: y):
+Do you want to track/backup custom marker actions [y/n]? (default: y):
+Do you want to view preview thumbnails when editing markers [y/n]? (default: y):
+Do you want to enable pureMode (see wiki) [y/n]? (default: n):
+```
+
+</details>
+
 ## Main Settings
 
 ### `dataPath`
