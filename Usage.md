@@ -139,6 +139,62 @@ Even if [`extendedMarkerStats`](configuration#extendedmarkerstats) are enabled, 
 
 This will affect both the client and server log level. If something isn't working as expected and you want to debug an issue, or just want to get more details about what the application is doing, you can set it to `Verbose` (or if you want too much information, `TMI`). Or if you don't want log messages cluttering your console windows you can set it to `Warn` or `Error`. For most people, the default of `Info` is fine.
 
+## Bulk Shift
+
+Markers can also be shifted in bulk for a given show or season via the 'Shift Markers' bulk action button:
+
+![image](https://user-images.githubusercontent.com/7410989/185811707-7a86842b-a742-4ebf-9634-639d7451b95b.png)
+
+That will open an overlay with several options:
+
+![image](https://user-images.githubusercontent.com/7410989/185811740-006ba13b-0d89-4574-9776-d3442a7fa10f.png)
+
+### Time offset
+
+The amount of time to offset all markers for the show/season. Accepts either millisecond values or mm:ss[.000], just like adding/editing individual markers.
+
+### Apply
+
+This will try to apply the given time shift to all applicable markers. There are several cases where this will fail to apply:
+1. When the customization table (see below) isn't showing:
+    * There are episodes with multiple markers.
+    * The shift results in at least one marker being completely pushed off the start or end of the episode.
+2. When the customization table is showing:
+    * There are episodes with multiple markers that haven't been addressed in the customization table.
+    * There are markers where the shift would cut off the start or end of the marker.
+    * The shift results in at least one marker being completely pushed off the start or end of the episode.
+
+If the operation fails and the customization table isn't showing, it will subsequently be displayed.
+
+### Force Apply
+
+This will attempt to force apply the shift to all applicable markers, even if some episodes have multiple markers. However, it will still fail if the shift results in at least one marker being completely pushed off the start or end of the episode. If the customization table is showing, any unchecked markers will also be ignored.
+
+If the operation fails and the customization table isn't showing, it will subsequently be displayed.
+
+### Customize
+
+Selecting this will show a table of all applicable markers, their existing timestamps, and their potential new timestamps. In the ideal case, everything will be green, as there are no conflicts:
+
+![image](https://user-images.githubusercontent.com/7410989/185812038-e82263d6-e6ad-4093-a9c1-c7691978435c.png)
+
+If a shift causes a the start/end of a marker to be cut off, the time will be displayed in yellow:
+
+![image](https://user-images.githubusercontent.com/7410989/185812093-cd3fafd1-d1d2-4849-8b42-97d2c3a50a2c.png)
+
+If a shift causes a marker to be cut off completely, it will be displayed in red, and won't be applied, even if checked:
+
+![image](https://user-images.githubusercontent.com/7410989/185812129-43a30c06-1636-4adb-abe0-a74d7d417ee4.png)
+
+If an episode has multiple markers, the rows will start out yellow and unchecked:
+
+![image](https://user-images.githubusercontent.com/7410989/185812187-e9988f91-d750-4e9a-b986-7831dfa8e73d.png)
+
+Checking one marker in the episode will mark all linked rows that are unchecked in red, indicating the shift won't be applied to them. 'Apply' will not continue until all marker groups are resolved (i.e. at least one marker in the group is checked):
+
+![image](https://user-images.githubusercontent.com/7410989/185812213-a0fc5b1c-c4da-467c-bf4a-ba1f1f452b56.png)
+
+
 ## Marker Breakdown
 
 Another feature of Plex Intro Editor is a high-level breakdown of marker counts in your library. If [`extendedMarkerStats`](configuration#extendedmarkerstats) is enabled, the breakdown should appear quickly. Otherwise, the application will scan all markers in the library to create the breakdown, which may take some time depending on the size of your library. Hovering over a particular segment will tell you the marker count that it represents
