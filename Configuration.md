@@ -1,6 +1,6 @@
 # Configuring Plex Intro Editor
 
-The intro editor's settings are declared in [`config.json`](https://github.com/danrahn/PlexIntroEditor/blob/main/config.json). All fields have default values as outlined below, so a minimal `config.json` could simple be the empty `{}`:
+The intro editor's settings are saved to `config.json` alongside the main program. An example configuration can be found in [`config.example.json`](https://github.com/danrahn/PlexIntroEditor/blob/main/config.example.json). All fields have default values as outlined below, so a minimal `config.json` could simple be the empty `{}`:
 
 ```json
 {
@@ -54,6 +54,8 @@ Do you want to enable pureMode (see wiki) [y/n]? (default: n):
 </details>
 
 ## Main Settings
+
+If you don't go through the first-run steps, or want to tweak your configuration after the fact, open (or create) `config.json` in a text editor, and set the following fields if different from the default:
 
 ### `dataPath`
 
