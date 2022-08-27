@@ -4,8 +4,7 @@
 
 ## Launching the Web App
 
-After following the [installation](installation) and [configuration](configuration) steps, you can launch the
-intro editor with `node`. Open a terminal/command prompt window, navigate to the PlexIntroEditor folder, and run `node app.js`:
+After following the [installation](installation) instructions (and optionally setting up your [config file](configuration)), you can launch the editor. If you downloaded and extracted the Windows executable, simply double-click `PlexIntroEditor.exe`. Otherwise, you can launch the intro editor with `node`. Open a terminal/command prompt window, navigate to the PlexIntroEditor folder, and run `node app.js`:
 
 ```
 C:\Users\Username\Documents\PlexIntroEditor> node app.js
@@ -107,6 +106,13 @@ As the name implies, enables or disables dark mode. By default, the application 
 <details>
 <summary>Click to view light theme</summary>
 
+<details>
+<summary>Click to also view light theme bulk action overlay</summary>
+
+![LightThemeOverlay](https://user-images.githubusercontent.com/7410989/187049818-b3a2c884-45f1-4dc7-93bd-6d9c9f247b61.png)
+
+</details>
+
 ![LightTheme](https://user-images.githubusercontent.com/7410989/182748321-ffd670bc-dc9d-4dff-a147-bb0aaf7a9edf.png)
 
 </details>
@@ -139,24 +145,79 @@ Even if [`extendedMarkerStats`](configuration#extendedmarkerstats) are enabled, 
 
 This will affect both the client and server log level. If something isn't working as expected and you want to debug an issue, or just want to get more details about what the application is doing, you can set it to `Verbose` (or if you want too much information, `TMI`). Or if you don't want log messages cluttering your console windows you can set it to `Warn` or `Error`. For most people, the default of `Info` is fine.
 
-## Bulk Shift
+## Bulk Operations
 
-Markers can also be shifted in bulk for a given show or season via the 'Shift Markers' bulk action button:
+In addition to adding/editing/deleting individual markers, operations can also be done on an entire show or season.
 
-![image](https://user-images.githubusercontent.com/7410989/185811707-7a86842b-a742-4ebf-9634-639d7451b95b.png)
+When navigating to a particular item, the first result row will be the Bulk Actions row, with buttons containing the available actions:
+![BulkActionRow](https://user-images.githubusercontent.com/7410989/187046412-cc0032b4-06a2-4c44-8187-acee26e37a08.png)
 
-That will open an overlay with several options:
 
-![image](https://user-images.githubusercontent.com/7410989/185811740-006ba13b-0d89-4574-9776-d3442a7fa10f.png)
+### Common Features
 
-### Time offset
+When performing any bulk operation, there will be a customization option that will display a table of all markers/episodes affected:
 
-The amount of time to offset all markers for the show/season. Accepts either millisecond values or mm:ss[.000], just like adding/editing individual markers.
+![BulkActionTable](https://user-images.githubusercontent.com/7410989/187046661-dd7eb80a-a653-4193-b34d-790fd57bfa22.png)
 
-### Apply
+As you would expect, clicking the checkbox will check/uncheck the row, and clicking the checkbox in the table header will check/uncheck all rows. Any rows that are unchecked will not have the bulk operation applied. Multiselect is also supported by clicking anywhere else in the row. Following most file explorers, Ctrl+Clicking a row will select/unselect it, Shift+Clicking a row will select everything between the current row and the previously selected row (unselecting everything else), and Ctrl+Shift+Clicking will select (or unselect) everything between the current row and the previously selected row, preserving any other selected items. Two checkboxes will appear next to the first selected item in the list once 2 or more rows are selected, which allows you to check/uncheck all selected items.
+
+<details>
+<summary>Expand to see a multiselect example</summary>
+
+![BulkActionMultiSelect](https://user-images.githubusercontent.com/7410989/187047866-98d422e6-d6a9-403b-824f-156f5e85c360.gif)
+
+</details>
+<br>
+
+### Bulk Add
+
+![BulkAdd](https://user-images.githubusercontent.com/7410989/187048356-21759181-8e77-49c9-9276-e07923f6f8c2.png)
+
+With the bulk add dialog, you can add a marker with the given timestamp to all episodes of a show or season. However, this may result in conflicts with existing markers, and there are several ways to handle those conflicts, selected via the Apply Action dropdown:
+
+* **Fail**: If any added marker conflicts with an existing marker, fail the entire operation. This will ensure that you don't end up in a state where some episodes don't have the marker applied, while others do. When this action is selected and the customization table is visible, markers that will cause the operation to fail will be shown in red.
+    <details>
+    <summary>Expand to view overlap error example</summary>
+
+    ![BulkAddFailTable](https://user-images.githubusercontent.com/7410989/187048605-691933ac-fac5-40de-ba4e-e30bdb146b36.png)
+
+    </details>
+    <br>
+
+* **Merge**: If any added markers conflict with existing markers, merge them with into the existing markers. In the customization table, the start/end time will be adjusted to display the merged marker bounds, and shown in yellow.
+
+    <details>
+    <summary>Expand to view overlap warning example</summary>
+
+    ![BulkAddMergeTable](https://user-images.githubusercontent.com/7410989/187048705-a723a885-147f-4b5e-b58e-21aed31d77dc.png)
+
+    </details>
+    <br>
+
+* **Ignore**: If any added markers conflict with existing markers, only apply the marker to episodes that have no conflicting markers, ignoring the others. In the customization table, the start/end time will be shown in red, and the text greyed out.
+
+    <details>
+    <summary>Expand to view ignored marker error</summary>
+
+    ![BulkAddIgnoreTable](https://user-images.githubusercontent.com/7410989/187048775-231d37db-eddf-444d-8063-a135b4a0e063.png)
+
+    </details>
+    <br>
+
+In all three cases, if a start/end time is yellow/red, hovering over the timestamp will display a tooltip indicating what marker(s) conflict with the bulk add.
+
+### Bulk Shift
+
+![BulkShift](https://user-images.githubusercontent.com/7410989/185811740-006ba13b-0d89-4574-9776-d3442a7fa10f.png)
+
+The bulk shift operation allows you to shift all markers for a given show/season by a set amount of time. Like the bulk add operation and modifying individual markers, the offset can be specified with either millisecond values or mm:ss[.000]. Adding a negative in front of the time will shift the markers backwards.
+
+There are two ways to attempt to apply the shift, 'Apply' and 'Force Apply', outlined below.
+
+#### Apply
 
 This will try to apply the given time shift to all applicable markers. There are several cases where this will fail to apply:
-1. When the customization table (see below) isn't showing:
+1. When the customization table isn't showing:
     * There are episodes with multiple markers.
     * The shift results in at least one marker being completely pushed off the start or end of the episode.
 2. When the customization table is showing:
@@ -166,34 +227,77 @@ This will try to apply the given time shift to all applicable markers. There are
 
 If the operation fails and the customization table isn't showing, it will subsequently be displayed.
 
-### Force Apply
+#### Force Apply
 
 This will attempt to force apply the shift to all applicable markers, even if some episodes have multiple markers. However, it will still fail if the shift results in at least one marker being completely pushed off the start or end of the episode. If the customization table is showing, any unchecked markers will also be ignored.
 
 If the operation fails and the customization table isn't showing, it will subsequently be displayed.
 
-### Customize
+#### Customize
 
-Selecting this will show a table of all applicable markers, their existing timestamps, and their potential new timestamps. In the ideal case, everything will be green, as there are no conflicts:
+Selecting this will show a table of all applicable markers, their existing timestamps, and their potential new timestamps. In the ideal case, the shifted times will be green, as there are no conflicts.
 
-![image](https://user-images.githubusercontent.com/7410989/185812038-e82263d6-e6ad-4093-a9c1-c7691978435c.png)
+<details>
+<summary>(Expand to view ideal case example)</summary>
 
-If a shift causes a the start/end of a marker to be cut off, the time will be displayed in yellow:
+![BulkShiftNoConflicts](https://user-images.githubusercontent.com/7410989/187048914-71bff47e-a4d7-4919-9cd6-d47b76a7cd7b.png)
 
-![image](https://user-images.githubusercontent.com/7410989/185812093-cd3fafd1-d1d2-4849-8b42-97d2c3a50a2c.png)
+</details>
+<br>
 
-If a shift causes a marker to be cut off completely, it will be displayed in red, and won't be applied, even if checked:
+If a shift causes a the start/end of a marker to be cut off, the time will be displayed in yellow.
 
-![image](https://user-images.githubusercontent.com/7410989/185812129-43a30c06-1636-4adb-abe0-a74d7d417ee4.png)
+<details>
+<summary>(Expand to view trimmed marker example)</summary>
 
-If an episode has multiple markers, the rows will start out yellow and unchecked:
+![BulkShiftCutoff](https://user-images.githubusercontent.com/7410989/187048960-1321181e-68ba-4704-9968-3d062adfa905.png)
 
-![image](https://user-images.githubusercontent.com/7410989/185812187-e9988f91-d750-4e9a-b986-7831dfa8e73d.png)
+</details>
+<br>
 
-Checking one marker in the episode will mark all linked rows that are unchecked in red, indicating the shift won't be applied to them. 'Apply' will not continue until all marker groups are resolved (i.e. at least one marker in the group is checked):
+If a shift causes a marker to be cut off completely, it will be displayed in red, and won't be applied, even if checked (also indicated by the greyed out times shifting from the old times to the new times):
 
-![image](https://user-images.githubusercontent.com/7410989/185812213-a0fc5b1c-c4da-467c-bf4a-ba1f1f452b56.png)
+<details>
+<summary>(Expand to view completely trimmed marker example)</summary>
 
+![BulkShiftCompleteCutoff](https://user-images.githubusercontent.com/7410989/187049016-24b7a1e0-3e65-4157-acc2-17adfc0c0ed6.png)
+
+</details>
+<br>
+
+If an episode has multiple markers, the SXXEYY text will start out yellow and unchecked.
+
+<details>
+<summary>(Expand to view multi-marker episode example)</summary>
+
+![BulkShiftUnresolved](https://user-images.githubusercontent.com/7410989/187049057-5e30ff35-14b9-4d47-ac25-356115d96e1f.png)
+
+</details>
+<br>
+
+Checking one marker in the episode will mark all linked rows that are unchecked in red, indicating the shift won't be applied to them. 'Apply' will not continue until all marker groups are resolved (i.e. at least one marker in the group is checked)
+
+<details>
+<summary>(Expand to view resolved multi-marker episode example)</summary>
+
+![BulkShiftResolved](https://user-images.githubusercontent.com/7410989/187049119-1940bf01-f966-4523-9d94-73e3f163b21f.png)
+
+</details>
+<br>
+
+### Bulk Delete
+
+![BulkDelete](https://user-images.githubusercontent.com/7410989/187049166-cae46397-231d-44f0-aa9b-54c0c375b06e.png)
+
+As the name implies, the Bulk Delete action allows you to delete all markers for a given show/season. Selecting Customize will allow you to ignore specific markers. Checked/red markers will be deleted.
+
+<details>
+<summary>(Expand to view bulk delete customization example)</summary>
+
+![BulkDeleteCustomize](https://user-images.githubusercontent.com/7410989/187049251-06048e14-2461-48a2-8c3f-30163cc39b4d.png)
+
+</details>
+<br>
 
 ## Marker Breakdown
 
