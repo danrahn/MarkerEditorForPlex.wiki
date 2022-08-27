@@ -2,6 +2,33 @@
 
 > ⚠️ It's recommended to always back up your database before making any manual edits.
 
+<details>
+<summary>
+
+## Table of Contents
+
+</summary>
+
+* [Launching the App](#launching-the-web-app)
+* [Basic Usage](#finding-intro-markers)
+    * [Finding Intro Markers](#finding-intro-markers)
+    * [Adding Intro Markers](#adding-an-intro-marker)
+    * [Editing Intro Markers](#editing-an-intro-marker)
+    * [Deleting Intro Markers](#deleting-an-intro-marker)
+* [Settings Dialog](#client-settings)
+    * [Server Actions](#server-actions)
+    * [Client Settings](#dark-mode)
+* [Bulk Operations](#bulk-operations)
+    * [Common Actions](#common-features)
+    * [Bulk Add](#bulk-add)
+    * [Bulk Shift](#bulk-shift)
+    * [Bulk Delete](#bulk-delete)
+* [Marker Breakdown Graph](#marker-breakdown)
+* [Dealing with Purged Markers](#purged-markers)
+
+</details>
+
+
 ## Launching the Web App
 
 After following the [installation](installation) instructions (and optionally setting up your [config file](configuration)), you can launch the editor. If you downloaded and extracted the Windows executable, simply double-click `PlexIntroEditor.exe`. Otherwise, you can launch the intro editor with `node`. Open a terminal/command prompt window, navigate to the PlexIntroEditor folder, and run `node app.js`:
