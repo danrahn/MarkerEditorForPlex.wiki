@@ -125,6 +125,22 @@ By default, when markers are manually added or edited, a currently unused column
 
 ---
 
+## Docker
+
+Configuration is slightly different in Docker. Instead of `config.json`, three values are instead provided in the `docker run` command:
+
+```bash
+docker run -p 3233:3232 \
+           -v /path/to/config:/Data \
+           -v /path/to/PlexData:/PlexDataDirectory \
+           -it danrahn/plex-intro-editor:latest
+```
+
+* `-p port:3232`, where `port` is the external port used to access the web app (_not_ 3232). Overrides config.json's [`port`](#port).
+* `-v /path/to/config:/Data`, where `/path/to/config` is the local directory you want to use to store your configuration and [backup database](#backupactions).
+* `-v /path/to/PlexData:/PlexDataDirectory`, where `/path/to/PlexData` is the path to the [Plex Data Directory](https://support.plex.tv/articles/202915258-where-is-the-plex-media-server-data-directory-located/). Overrides both [`dataPath`](#datapath) and [`database`](#database) in config.json.
+* config.json's [`host`](#host) is ignored, overridden with `0.0.0.0`.
+
 ## Examples
 
 ### Minimal

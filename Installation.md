@@ -2,9 +2,22 @@
 
 ## Pre-built Packages
 
+### Windows
+
 If you're running a 64-bit Windows OS, you can download the PlexIntroEditor.vX.X.X-win64.zip from the latest [release](https://github.com/danrahn/PlexIntroEditor/releases), and extract the contents to a new folder. If you have been using a previous release, you can overwrite any existing files, as your configuration and backup database won't be affected. From there, just double-click PlexIntroEditor.exe, then move on to the [configuration instructions](configuration).
 
 There are also zipped sources available for use in the steps below if you can't or don't want to use the Windows executable.
+
+### Docker
+
+```bash
+docker run -p 3233:3232 \
+           -v /path/to/config:/Data \
+           -v /path/to/PlexData:/PlexDataDirectory \
+           -it danrahn/plex-intro-editor:latest
+```
+
+See [configuring Docker](configuration#docker) for more details.
 
 ## From Source
 
