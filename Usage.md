@@ -1,6 +1,6 @@
 # Using Plex Intro Editor
 
-> ⚠️ It's recommended to always back up your database before making any manual edits.
+> ⚠️ It's recommended to always back up your database before making any manual edits. Additionally, while this application does work when PMS is running, it's strongly recommended to shut down PMS before performing any actions, both to help prevent any potential corruption, and because many aspects of this application don't expect Plex to add episodes/modify markers while the application is running.
 
 <details>
 <summary>
