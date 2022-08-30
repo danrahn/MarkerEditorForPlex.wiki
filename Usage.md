@@ -1,4 +1,4 @@
-# Using Plex Intro Editor
+# Using Intro Editor for Plex
 
 > ⚠️ It's recommended to always back up your database before making any manual edits. Additionally, while this application does work when PMS is running, it's strongly recommended to shut down PMS before performing any actions, both to help prevent any potential corruption, and because many aspects of this application don't expect Plex to add episodes/modify markers while the application is running.
 
@@ -31,17 +31,17 @@
 
 ## Launching the Web App
 
-After following the [installation](installation) instructions (and optionally setting up your [config file](configuration)), you can launch the editor. If you downloaded and extracted the Windows executable, simply double-click `PlexIntroEditor.exe`. Otherwise, you can launch the intro editor with `node`. Open a terminal/command prompt window, navigate to the PlexIntroEditor folder, and run `node app.js`:
+After following the [installation](installation) instructions (and optionally setting up your [config file](configuration)), you can launch the editor. If you downloaded and extracted the Windows executable, simply double-click `IntroEditorForPlex.exe`. Otherwise, you can launch the intro editor with `node`. Open a terminal/command prompt window, navigate to the IntroEditorForPlex folder, and run `node app.js`:
 
 ```
-C:\Users\Username\Documents\PlexIntroEditor> node app.js
+C:\Users\Username\Documents\IntroEditorForPlex> node app.js
 ```
 
 
 If [`autoOpen`](configuration#autoopen) is enabled, a new browser tab should open. Otherwise, navigate to [host](configuration#host):[port](configuration#port) in your browser. If everything worked correctly, you should see something like the following:
 
 
-![PlexIntroEditorLanding](https://user-images.githubusercontent.com/7410989/182742348-70304c2e-628e-4f8f-b454-f330e28f3616.png)
+![IntroEditorForPlexLanding](https://user-images.githubusercontent.com/7410989/182742348-70304c2e-628e-4f8f-b454-f330e28f3616.png)
 
 If you only have a single TV Show library on your server, the library should already be selected:
 
@@ -328,7 +328,7 @@ As the name implies, the Bulk Delete action allows you to delete all markers for
 
 ## Marker Breakdown
 
-Another feature of Plex Intro Editor is a high-level breakdown of marker counts in your library. If [`extendedMarkerStats`](configuration#extendedmarkerstats) is enabled, the breakdown should appear quickly. Otherwise, the application will scan all markers in the library to create the breakdown, which may take some time depending on the size of your library. Hovering over a particular segment will tell you the marker count that it represents
+Another feature of Intro Editor for Plex is a high-level breakdown of marker counts in your library. If [`extendedMarkerStats`](configuration#extendedmarkerstats) is enabled, the breakdown should appear quickly. Otherwise, the application will scan all markers in the library to create the breakdown, which may take some time depending on the size of your library. Hovering over a particular segment will tell you the marker count that it represents
 
 <details>
 <summary>Click to see example marker breakdown</summary>

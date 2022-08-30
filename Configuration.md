@@ -1,6 +1,6 @@
-# Configuring Plex Intro Editor
+# Configuring Intro Editor for Plex
 
-The intro editor's settings are saved to `config.json` alongside the main program. An example configuration can be found in [`config.example.json`](https://github.com/danrahn/PlexIntroEditor/blob/main/config.example.json). All fields have default values as outlined below, so a minimal `config.json` could simple be the empty `{}`:
+The intro editor's settings are saved to `config.json` alongside the main program. An example configuration can be found in [`config.example.json`](https://github.com/danrahn/IntroEditorForPlex/blob/main/config.example.json). All fields have default values as outlined below, so a minimal `config.json` could simple be the empty `{}`:
 
 ```json
 {
@@ -21,13 +21,13 @@ The intro editor's settings are saved to `config.json` alongside the main progra
 
 ## First Run
 
-While you can create config.json yourself, the first time the application runs it should detect that config.json is missing and ask if you want to interactively configure Plex Intro Editor.
+While you can create config.json yourself, the first time the application runs it should detect that config.json is missing and ask if you want to interactively configure Intro Editor for Plex.
 
 <details>
 <summary>Click to view example output</summary>
 
 ```
-Welcome to Plex Intro Editor! It looks like this is your first run, as config.json
+Welcome to Intro Editor for Plex! It looks like this is your first run, as config.json
 could not be found. Would you like to go through the first-time setup [y/n]? (default: y): y
 
 During this initial setup, you'll be asked a series of configuration questions. If a default
@@ -35,14 +35,14 @@ is available, it will be provided in parentheses, and pressing 'Enter' will sele
 
 If you are asked to provide a path, provide it without quotes or other escaped characters.
 
-For more information about what these settings control, see https://github.com/danrahn/PlexIntroEditor/wiki/Configuration
+For more information about what these settings control, see https://github.com/danrahn/IntroEditorForPlex/wiki/Configuration
 
 Press Enter to continue to configuration (Ctrl+C to cancel at any point):
 
 Plex data directory path (default: auto): P:\Plex\Plex Media Server
 Plex database path (default: auto):
-Plex Intro Editor host (default: localhost): 192.168.1.2
-Plex Intro Editor port (default: 3232):
+Editor host (default: localhost): 192.168.1.2
+Editor port (default: 3232):
 Server log level (see wiki for available values) (default: Info): DarkVerbose
 Do you want the app to open in the browser automatically [y/n]? (default: y): n
 Do you want to display extended marker statistics [y/n]? (default: y):
@@ -133,7 +133,7 @@ Configuration is slightly different in Docker. Instead of `config.json`, three v
 docker run -p 3233:3232 \
            -v /path/to/config:/Data \
            -v /path/to/PlexData:/PlexDataDirectory \
-           -it danrahn/plex-intro-editor:latest
+           -it danrahn/intro-editor-for-plex:latest
 ```
 
 * `-p port:3232`, where `port` is the external port used to access the web app (_not_ 3232). Overrides config.json's [`port`](#port).
