@@ -25,6 +25,7 @@
     * [Bulk Delete](#bulk-delete)
 * [Marker Breakdown Graph](#marker-breakdown)
 * [Dealing with Purged Markers](#purged-markers)
+* [Updating Intro Editor for Plex](#updating-intro-editor)
 
 </details>
 
@@ -69,9 +70,9 @@ After navigating to the episode you want to add a marker to, click 'Add Marker' 
 
 ![AddMarkerInitial](https://user-images.githubusercontent.com/7410989/182744827-7c4aa10d-40d6-49fe-b79c-07c3fffd4fa5.png)
 
-If [`previewThumbnails`](configuration#previewthumbnails) are enabled and the episode has thumbnails available, there will be two thumbnail images in addition to the main text boxes. Pressing Enter in the text box will refresh the thumbnail. If preview thumbnails are enabled but aren't helpful in your given situation, you can click 'Hide Thumbs' to get rid of them.
+If [`previewThumbnails`](configuration#previewthumbnails) are enabled and the episode has thumbnails available, there will be two thumbnail images in addition to the main text boxes. Pressing Enter in the text box will refresh the thumbnail, or you can enable [auto load](usage#auto-load-thumbnails) to have them refresh automatically after a short (250ms) delay. If preview thumbnails are enabled but aren't helpful in your given situation, you can click 'Hide Thumbs' to get rid of them.
 
-> **Note**: Thumbnails are not exact. Plex defaults to thumbnail previews every 2 seconds, so the thumbnail image at 2.001 will be the same as the one at 3.999. Additionally, if Plex's advanced [`GenerateBIFKeyframesOnly`](https://support.plex.tv/articles/201105343-advanced-hidden-server-settings/) setting is enabled (which it is by default), thumbnails may be even more sparse if the video has a longer keyframe interval.
+> **Note**: If [`preciseThumbnails`](configuration#precisethumbnails) are not enabled, thumbnails will not be exact. Plex defaults to thumbnail previews every 2 seconds, so the thumbnail image at 2.001 will be the same as the one at 3.999. Additionally, if Plex's advanced [`GenerateBIFKeyframesOnly`](https://support.plex.tv/articles/201105343-advanced-hidden-server-settings/) setting is enabled (which it is by default), thumbnails may be even more sparse if the video has a longer keyframe interval.
 
 When setting the timestamps, two syntaxes are supported, plain milliseconds, and hh:mm:ss.000. A marker at exactly one hour could be either `3600000` or `1:00:00`, 2 minutes could be `120000` or `2:00`, and 4.5 seconds could be `4500`, `0:04.500`, or just `4.5`.
 In this case, I want to create a marker to skip the "previously on XYZ" segment at the beginning of the video, which starts at 0, and ends at around 35 seconds:
@@ -354,3 +355,23 @@ Outside of the main purge dialog, there will also be an indication of purged mar
 ![PurgeIcons](https://user-images.githubusercontent.com/7410989/182752811-b7988b48-9537-42e3-b342-1029ecb1986b.png)
 
 When clicking on the icon, a dialog similar to the one above will appear, scoped down to whatever item you drilled down into.
+
+## Updating Intro Editor
+
+In the web app, a banner should appear when a new version is available:
+
+![image](https://user-images.githubusercontent.com/7410989/189968268-0d450fc6-63c2-4795-a2dc-06b357911832.png)
+
+If you don't want to upgrade yet, choose when you want to be reminded next (if at all for this version), and 'Ignore for Now'. Otherwise, 'Go to Release' will take you to the latest release. To upgrade, first ensure the application isn't running. From there, the update process will depend on how you installed the application:
+
+* If you are on Windows and downloaded the executable, download the latest .zip release and extract the contents to the same folder that you extracted the previous release, overwriting all contents (your configuration and backup database won't be affected).
+* If you downloaded an archive of the source, similarly download the latest zip/tar.gz source and extract it to the same location as the previous release, overwriting all contents. To ensure a clean state, you can first delete everything except the `Backup` folder and `config.json`. After extracting the new release, run `npm install` to pick up any new dependencies/remove any old dependencies.
+* If you used `git clone`, you can checkout the latest tag indicated on the release page (replacing `v1.2.4` below with that tag):
+
+      $ git pull
+      $ git checkout tags/v1.2.4
+
+  If you want to create a permanent branch for the release:
+
+      $ git pull
+      $ git checkout tags/v1.2.4 -b v1.2.4

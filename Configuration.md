@@ -14,6 +14,7 @@ The intro editor's settings are saved to `config.json` alongside the main progra
         "extendedMarkerStats" : true,
         "backupActions" : true,
         "previewThumbnails" : true,
+        "preciseThumbnails" : false,
         "pureMode" : false
     }
 }
@@ -48,6 +49,12 @@ Do you want the app to open in the browser automatically [y/n]? (default: y): n
 Do you want to display extended marker statistics [y/n]? (default: y):
 Do you want to track/backup custom marker actions [y/n]? (default: y):
 Do you want to view preview thumbnails when editing markers [y/n]? (default: y):
+
+Preview thumbnails can use either Plex's generated thumbnails or generate them
+on-the-fly with ffmpeg. While Plex's thumbnails can be retrieved much faster
+and use fewer resources, they are far less accurate, and are not available if
+they are disabled in your library.
+Do you want to use Plex's generated thumbnails (y), or ffmpeg (n) [y/n]? (default: y): n
 Do you want to enable pureMode (see wiki) [y/n]? (default: n):
 ```
 
@@ -115,7 +122,16 @@ Writes all marker actions to a separate database to allow for restoring previous
 
 ### `previewThumbnails`
 
-Determines whether to attempt to grab [video preview thumbnails](https://support.plex.tv/articles/202197528-video-preview-thumbnails/) when adding/editing markers to give a visual guide of where you are in a video. Defaults to `true`, but can be disabled if your libraries don't have preview thumbnails enabled, or you don't find them useful. Its usefulness also decreases if you've increased [`GenerateBIFFrameInterval`](https://support.plex.tv/articles/201105343-advanced-hidden-server-settings/), or if your videos have a high keyframe interval and `GenerateBIFKeyframesOnly` is set to the default of `true`, as the gap between thumbnails widens making it harder to pinpoint a specific point in time completely within the editor.
+Determines whether the application should retrieve preview thumbnails when adding/editing markers to give a visual guide of where you are in a video. If enabled (the default), the retrieval method depends on [`preciseThumbnails`](configuration#precisethumbnails) below.
+
+### `preciseThumbnails`
+
+Determines how to retrieve preview thumbnails if [`previewThumbnails`](configuration#previewthumbnails) is enabled:
+
+* If `false` (the default), attempts to use the [video preview thumbnails](https://support.plex.tv/articles/202197528-video-preview-thumbnails/) that Plex generates to retrieve the thumbnail closest to the current timestamp. This won't work if preview thumbnails are disabled for a library, and its usefulness decreases if you've increased [`GenerateBIFFrameInterval`](https://support.plex.tv/articles/201105343-advanced-hidden-server-settings/). It is also less useful if your media has a high keyframe interval and `GenerateBIFKeyframesOnly` is set to the default of `true`, as the gap between thumbnails widens, making it harder to pinpoint a specific point in time within the editor.
+* If `true`, uses [`ffmpeg`](https://ffmpeg.org/) to generate thumbnails on-the-fly, with 100ms accuracy. While much more accurate than the option above, it requires `ffmpeg` to be in your path, and can take significantly more time to generate versus the near immediate retrieval of the pre-generated preview thumbnails.
+
+> **Note**: `preciseThumbnails` has not been tested in a Docker environment, so support (or lack thereof) is provided as-is. It should work in theory as long as `ffmpeg` is available and media paths are identical, but as mentioned, it is untested.
 
 ---
 
