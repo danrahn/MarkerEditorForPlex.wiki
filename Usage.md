@@ -1,6 +1,6 @@
-# Using Intro Editor for Plex
+# Using Marker Editor for Plex
 
-> ⚠️ It's recommended to always back up your database before making any manual edits. Additionally, while this application does work when PMS is running, it's strongly recommended to shut down PMS before performing any actions, both to help prevent any potential corruption, and because many aspects of this application don't expect Plex to add episodes/modify markers while the application is running.
+> ⚠️ It's recommended to always back up your database before making any manual edits. Additionally, while this application does work when PMS is running on some platforms, it's strongly recommended to shut down PMS before performing any actions, both to help prevent any potential corruption, and because many aspects of this application don't expect Plex to add media/modify markers while the application is running.
 
 <details>
 <summary>
@@ -10,11 +10,11 @@
 </summary>
 
 * [Launching the App](#launching-the-web-app)
-* [Basic Usage](#finding-intro-markers)
-    * [Finding Intro Markers](#finding-intro-markers)
-    * [Adding Intro Markers](#adding-an-intro-marker)
-    * [Editing Intro Markers](#editing-an-intro-marker)
-    * [Deleting Intro Markers](#deleting-an-intro-marker)
+* [Basic Usage](#finding-markers)
+    * [Finding Markers](#finding-markers)
+    * [Adding Markers](#adding-a-marker)
+    * [Editing Markers](#editing-a-marker)
+    * [Deleting Markers](#deleting-a-marker)
 * [Settings Dialog](#client-settings)
     * [Server Actions](#server-actions)
     * [Client Settings](#dark-mode)
@@ -25,14 +25,14 @@
     * [Bulk Delete](#bulk-delete)
 * [Marker Breakdown Graph](#marker-breakdown)
 * [Dealing with Purged Markers](#purged-markers)
-* [Updating Intro Editor for Plex](#updating-intro-editor)
+* [Updating Marker Editor for Plex](#updating-marker-editor)
 
 </details>
 
 
 ## Launching the Web App
 
-After following the [installation](installation) instructions (and optionally setting up your [config file](configuration)), you can launch the editor. If you downloaded and extracted the Windows executable, simply double-click `IntroEditorForPlex.exe`. Otherwise, you can launch the intro editor with `node`. Open a terminal/command prompt window, navigate to the IntroEditorForPlex folder, and run `node app.js`:
+After following the [installation](installation) instructions (and optionally setting up your [config file](configuration)), you can launch the editor. If you downloaded and extracted the Windows executable, simply double-click `IntroEditorForPlex.exe`. Otherwise, you can launch the editor with `node`. Open a terminal/command prompt window, navigate to the IntroEditorForPlex folder, and run `node app.js`:
 
 ```
 C:\Users\Username\Documents\IntroEditorForPlex> node app.js
@@ -48,52 +48,56 @@ If you only have a single TV Show library on your server, the library should alr
 
 ![SelectedLibrary](https://user-images.githubusercontent.com/7410989/182742478-fc90ac75-94d1-407d-bcaa-13c692ffb60d.png)
 
-## Finding Intro Markers
+## Finding Markers
 
-After selecting a library, you can search for a show in that library. It can detect displayed titles, sort titles, and original titles (if set):
+After selecting a library, you can search for a show or movie in that library. It can detect displayed titles, sort titles, and original titles (if set):
 
 ![SearchResults](https://user-images.githubusercontent.com/7410989/182743325-13632760-9230-426e-ad9d-e07cb55884dd.png)
 
-From there, you can click on a show to view its individual seasons. Also note the right-hand side, which shows some overall stats about the markers of a show. This will only be visible if [`extendedMarkerStats`](configuration#extendedmarkerstats) is enabled. In the example above, we see that 153 of 156 episodes have at least one intro marker. In the example below (after clicking on the show), we see that it's the two specials and one episode from season 1 that don't have any markers:
+From there, for TV libraries you can click on a show to view its individual seasons. Also note the right-hand side, which shows some overall stats about the markers of a show. This will only be visible if [`extendedMarkerStats`](configuration#extendedmarkerstats) is enabled. In the example above, we see that 153 of 156 episodes have at least one marker. In the example below (after clicking on the show), we see that it's the two specials and one episode from season 1 that don't have any markers:
 
 ![SearchSeasons](https://user-images.githubusercontent.com/7410989/182743665-0dd622f0-577c-4c8e-85de-8f99dcf93c1e.png)
 
 Just like the show itself, you can click on an individual season to dig into the episode details, and click on an episode to see the individual markers:
 
-![SearchEpisodes](https://user-images.githubusercontent.com/7410989/182744029-b0700053-5717-44f7-be0e-d9b7bc684f5a.png)
+![SearchEpisodes](https://user-images.githubusercontent.com/7410989/220212044-eef82047-ad6f-4eac-a5fc-85f5f80a35e6.png)
 
-In the example above, S03E01 has two markers, with the bold 'Date Added' of the first marker indicating that it's user added/modified. These extra details are only available if [`pureMode`](configuration#puremode) is disabled, and hovering over the marker will give you an exact date with more details. Additionally, if you Ctrl+Click on an episode, all marker tables will be expanded/contracted.
+In the example above, S03E01 has three markers, with the bold 'Date Added' of the first marker indicating that it's user added/modified. These extra details are only available if [`pureMode`](configuration#puremode) is disabled, and hovering over the marker will give you an exact date with more details. Additionally, if you Ctrl+Click on an episode, all marker tables will be expanded/contracted.
 
-## Adding an Intro Marker
+For movie libraries, each result is a single movie, and clicking on the row will show its associated markers, as there is no Show > Season > Episode hierarchy:
 
-After navigating to the episode you want to add a marker to, click 'Add Marker' to open the marker editor:
+![movieSearch](https://user-images.githubusercontent.com/7410989/220211572-10b1b79d-ca0f-4766-bb1b-202cab4be900.png)
 
-![AddMarkerInitial](https://user-images.githubusercontent.com/7410989/182744827-7c4aa10d-40d6-49fe-b79c-07c3fffd4fa5.png)
+## Adding a Marker
 
-If [`previewThumbnails`](configuration#previewthumbnails) are enabled and the episode has thumbnails available, there will be two thumbnail images in addition to the main text boxes. Pressing Enter in the text box will refresh the thumbnail, or you can enable [auto load](usage#auto-load-thumbnails) to have them refresh automatically after a short (250ms) delay. If preview thumbnails are enabled but aren't helpful in your given situation, you can click 'Hide Thumbs' to get rid of them.
+After navigating to the movie/episode you want to add a marker to, click 'Add Marker' to open the marker editor:
+
+![AddMarkerInitial](https://user-images.githubusercontent.com/7410989/220212172-719be535-9bcc-4ab4-afac-f8c7b309ee09.png)
+
+If [`previewThumbnails`](configuration#previewthumbnails) are enabled and the item has thumbnails available, there will be two thumbnail images in addition to the main text boxes. Pressing Enter in the text box will refresh the thumbnail, or you can enable [auto load](usage#auto-load-thumbnails) to have them refresh automatically after a short (250ms) delay. If preview thumbnails are enabled but aren't helpful in your given situation, you can click 'Hide Thumbs' to get rid of them.
 
 > **Note**: If [`preciseThumbnails`](configuration#precisethumbnails) are not enabled, thumbnails will not be exact. Plex defaults to thumbnail previews every 2 seconds, so the thumbnail image at 2.001 will be the same as the one at 3.999. Additionally, if Plex's advanced [`GenerateBIFKeyframesOnly`](https://support.plex.tv/articles/201105343-advanced-hidden-server-settings/) setting is enabled (which it is by default), thumbnails may be even more sparse if the video has a longer keyframe interval.
 
 When setting the timestamps, two syntaxes are supported, plain milliseconds, and hh:mm:ss.000. A marker at exactly one hour could be either `3600000` or `1:00:00`, 2 minutes could be `120000` or `2:00`, and 4.5 seconds could be `4500`, `0:04.500`, or just `4.5`.
 In this case, I want to create a marker to skip the "previously on XYZ" segment at the beginning of the video, which starts at 0, and ends at around 35 seconds:
 
-![AddMarkerConfirm](https://user-images.githubusercontent.com/7410989/182746790-3af076fc-593f-4ba8-8097-04a51a72fc77.png)
+![AddMarkerConfirm](https://user-images.githubusercontent.com/7410989/220212285-8842d5e0-1437-4fc4-a817-1c189e63fb4c.png)
 
-Once I click the green checkbox to confirm the addition, it gets added to the table, and as mentioned above, hovering over the 'Date Added' will give you specifics about when the marker was modified:
+In addition to the timestamps, on the left is a dropdown for the type of marker, intro or credits. If 'credits' is selected and the end of the marker is the end of the file (Ctrl+Shift+E to auto-populate it), the marker will be considered 'final', meaning Plex will use it to calculate watch status (if enabled), as well as end-of-playback behavior (e.g. send you to the PostPlay screen once it's hit). Once I click the green checkbox to confirm the addition, it gets added to the table, and as mentioned above, hovering over the 'Date Added' will give you specifics about when the marker was modified:
 
-![AddMarkerAdded](https://user-images.githubusercontent.com/7410989/182746956-49000f7c-07e2-47aa-bc7d-64745b0f8d2d.png)
+![AddMarkerAdded](https://user-images.githubusercontent.com/7410989/220212741-d2851ac3-3e43-490e-93a2-86e485caf731.png)
 
-## Editing an Intro Marker
+## Editing a Marker
 
-Editing an intro marker is essentially identical to adding one. Instead of 'Add Marker', click 'Edit', and a similar view is displayed:
+Editing a marker is essentially identical to adding one. Instead of 'Add Marker', click 'Edit', and a similar view is displayed:
 
-![EditMarkerInitial](https://user-images.githubusercontent.com/7410989/182747293-17b1f68c-9d3e-4fb7-8def-2e05300172d7.png)
+![EditMarkerInitial](https://user-images.githubusercontent.com/7410989/220212827-5f8b0e0c-7f9c-43e6-a7cc-e437a043fa51.png)
 
 Just like adding a marker, click the green 'Confirm Edit' check icon to commit the changes:
 
-![EditMarkerEdited](https://user-images.githubusercontent.com/7410989/182747375-0fdeee60-1042-4c08-8cc7-c491278b8b84.png)
+![EditMarkerEdited](https://user-images.githubusercontent.com/7410989/220212893-b3d5d440-5bca-49be-aaed-82ae6ea0debb.png)
 
-## Deleting an Intro Marker
+## Deleting a Marker
 
 As you would expect, clicking 'Delete' will delete the given marker, after confirmation that you want to do so:
 
@@ -113,13 +117,13 @@ In the top-right of the settings dialog, there are three icons
 
 #### Pause Server
 
-The left-most icon will pause the application (after confirmation). If you play it safe (as recommended) and shut down Plex before editing intro markers, but want to continue using Plex after making some edits, you can pause the server, which will disconnect from the Plex database and allow you to safely run Plex without completely shutting down the application. When you want to start editing markers again, simply click Resume:
+The left-most icon will pause the application (after confirmation). If you play it safe (as recommended) and shut down Plex before editing markers, but want to continue using Plex after making some edits, you can pause the server, which will disconnect from the Plex database and allow you to safely run Plex without completely shutting down the application. When you want to start editing markers again, simply click Resume:
 
 ![UnpauseServer](https://user-images.githubusercontent.com/7410989/182750041-e0b3a9b2-b5ce-421c-b1a0-12e908d4677e.png)
 
 #### Restart Server
 
-If you want to restart the server (e.g. if you changed `config.json` and want to reload with the new settings, or Plex was running at the same time (not recommended) and some new episodes were added), you can click the middle restart icon. After confirmation, the server will disconnect from everything, reload the configuration file, and start fresh.
+If you want to restart the server (e.g. if you changed `config.json` and want to reload with the new settings, or Plex was running at the same time (not recommended) and some new items were added), you can click the middle restart icon. After confirmation, the server will disconnect from everything, reload the configuration file, and start fresh.
 
 #### Shutdown Server
 
@@ -129,7 +133,7 @@ If you want to cleanly shut down the server, click the right-most icon. Note tha
 
 As the name implies, enables or disables dark mode. By default, the application will try to determine your browser/system theme and follow that, but it can be overridden both here, and using the toggle in the top-right of the application:
 
-![DarkModeToggle](https://user-images.githubusercontent.com/7410989/182748093-68ea1f3a-5be7-4d95-be36-5c8b9cff80b6.png)
+![DarkModeToggle](https://user-images.githubusercontent.com/7410989/220212983-f04ec5a1-0ea9-4a80-bb9c-3b9fd36f65fc.png)
 
 <details>
 <summary>Click to view light theme</summary>
@@ -151,7 +155,7 @@ If enabled, will remember the last library you selected so you don't have to sel
 
 ### Enable Thumbnail Previews
 
-Even if your episodes have preview thumbnails and [`previewThumbnails`](configuration#previewthumbnails) is enabled, you might not want to display them at all. Unchecking this will do that.
+Even if your files have preview thumbnails and [`previewThumbnails`](configuration#previewthumbnails) is enabled, you might not want to display them at all. Unchecking this will do that.
 
 ### Collapse Thumbnails
 
@@ -175,7 +179,7 @@ This will affect both the client and server log level. If something isn't workin
 
 ## Bulk Operations
 
-In addition to adding/editing/deleting individual markers, operations can also be done on an entire show or season.
+In addition to adding/editing/deleting individual markers, operations can also be done on an entire show or season  (bulk actions are not available at the movie or episode level).
 
 When navigating to a particular item, the first result row will be the Bulk Actions row, with buttons containing the available actions:
 ![BulkActionRow](https://user-images.githubusercontent.com/7410989/187046412-cc0032b4-06a2-4c44-8187-acee26e37a08.png)
@@ -199,7 +203,7 @@ As you would expect, clicking the checkbox will check/uncheck the row, and click
 
 ### Bulk Add
 
-![BulkAdd](https://user-images.githubusercontent.com/7410989/187048356-21759181-8e77-49c9-9276-e07923f6f8c2.png)
+![BulkAdd](https://user-images.githubusercontent.com/7410989/220215288-12f226a2-dbe0-4bc4-97f2-c311bb4bf926.png)
 
 With the bulk add dialog, you can add a marker with the given timestamp to all episodes of a show or season. However, this may result in conflicts with existing markers, and there are several ways to handle those conflicts, selected via the Apply Action dropdown:
 
@@ -329,7 +333,7 @@ As the name implies, the Bulk Delete action allows you to delete all markers for
 
 ## Marker Breakdown
 
-Another feature of Intro Editor for Plex is a high-level breakdown of marker counts in your library. If [`extendedMarkerStats`](configuration#extendedmarkerstats) is enabled, the breakdown should appear quickly. Otherwise, the application will scan all markers in the library to create the breakdown, which may take some time depending on the size of your library. Hovering over a particular segment will tell you the marker count that it represents
+Another feature of the Marker Editor is a high-level breakdown of marker counts in your library. If [`extendedMarkerStats`](configuration#extendedmarkerstats) is enabled, the breakdown should appear quickly. Otherwise, the application will scan all markers in the library to create the breakdown, which may take some time depending on the size of your library. Hovering over a particular segment will tell you the marker count that it represents
 
 <details>
 <summary>Click to see example marker breakdown</summary>
@@ -340,23 +344,34 @@ Another feature of Intro Editor for Plex is a high-level breakdown of marker cou
 
 ## Purged Markers
 
-Unfortunately, there are some instances where Plex will wipe out the markers for a particular season. One known scenario is when a new file is added to a season, though there may be others. This application tries to account for this by recording all user actions in a separate database, and on app boot checking those actions against all markers in the Plex Database.
+Unfortunately, there are some scenarios that will cause Plex to reset markers for an item. Reanalyzing a season, or adding a new episode to an existing season will reset the markers for that season. Similarly, analyzing a movie will wipe out customizations for that movie. This application tries to account for this by recording all user actions in a separate database, and on app boot checking those actions against all markers in the Plex Database.
 
-> **Note**: Purged marker detection is only available if both [`extendedMarkerStats`](configuration#extendedmarkerstats) _and_ [`backupActions`](configuration#backupactions) are enabled.
+> **Note**: Library-level purged marker detection is only available if both [`extendedMarkerStats`](configuration#extendedmarkerstats) _and_ [`backupActions`](configuration#backupactions) are enabled.
 
 After selecting a library, there will be a 'Find Purges' button below 'Marker Breakdown'. Clicking this will initiate the search for purged markers, and launch an overlay with the results. In the ideal case this will show a message indicating that no purged markers were found, but if any were found, they will be displayed:
 
-![PurgeOverlay](https://user-images.githubusercontent.com/7410989/182752398-dbd31bd4-b0d0-49dc-a1ad-b52461e5ee3b.png)
+![PurgeOverlay](https://user-images.githubusercontent.com/7410989/220214600-30951570-8a8f-4228-bdff-7f03cba85586.png)
 
-From there, you can choose whether to restore the missing markers or ignore them, at either the individual marker level, the show level, or the entire library level. As one might expect, restoring will attempt to add the marker back to the database, while ignoring them will not add the marker back to the database, but instead prevent it from ever being displayed again.
+From there, you can choose whether to restore the missing markers or ignore them, at either the individual marker level, the show/movie level, or the entire library level. As one might expect, restoring will attempt to add the marker back to the database, while ignoring them will not add the marker back to the database, but instead prevent it from ever being displayed again.
 
-Outside of the main purge dialog, there will also be an indication of purged markers when digging into individual shows, in the form of a warning triangle that will indicate the number of purged markers when hovering over it:
+In some cases, the markers that were purged overlap with existing markers, for example if you bulk-shifted intro markers 2 seconds because Plex showed the skip button too soon. In those cases, there are several resolution strategies that can be used:
+
+![PurgeConflictOptions](https://user-images.githubusercontent.com/7410989/220214858-fe163a3c-8968-45f1-ab25-7bf605a29352.png)
+
+1. **Overwrite**: If any existing markers overlap with the restored marker, delete the existing marker.
+This is useful if you previously tweaked Plex-generated markers and analyzing the item reset them.
+2. **Merge**: If any existing markers overlap with the restored marker, merge them into one marker that spans the full length of both.
+3. **Ignore**: If any existing markers overlap with the restored marker, keep the existing marker and permanently ignore the purged marker.
+
+&nbsp;
+
+Outside of the main purge dialog, there will also be an indication of purged markers when digging into individual shows (and at the search result level if [`extendedMarkerStats`](configuration#extendedmarkerstats) are enabled), in the form of a warning triangle that will indicate the number of purged markers when hovering over it:
 
 ![PurgeIcons](https://user-images.githubusercontent.com/7410989/182752811-b7988b48-9537-42e3-b342-1029ecb1986b.png)
 
 When clicking on the icon, a dialog similar to the one above will appear, scoped down to whatever item you drilled down into.
 
-## Updating Intro Editor
+## Updating Marker Editor
 
 In the web app, a banner should appear when a new version is available:
 

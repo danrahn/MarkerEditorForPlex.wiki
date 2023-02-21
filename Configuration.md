@@ -1,6 +1,6 @@
-# Configuring Intro Editor for Plex
+# Configuring Marker Editor for Plex
 
-The intro editor's settings are saved to `config.json` alongside the main program. An example configuration can be found in [`config.example.json`](https://github.com/danrahn/IntroEditorForPlex/blob/main/config.example.json). All fields have default values as outlined below, so a minimal `config.json` could simple be the empty `{}`:
+The editor's settings are saved to `config.json` alongside the main program. An example configuration can be found in [`config.example.json`](https://github.com/danrahn/IntroEditorForPlex/blob/main/config.example.json). All fields have default values as outlined below, so a minimal `config.json` could simple be the empty `{}`:
 
 ```json
 {
@@ -22,13 +22,13 @@ The intro editor's settings are saved to `config.json` alongside the main progra
 
 ## First Run
 
-While you can create config.json yourself, the first time the application runs it should detect that config.json is missing and ask if you want to interactively configure Intro Editor for Plex.
+While you can create config.json yourself, the first time the application runs it should detect that config.json is missing and ask if you want to interactively configure Marker Editor for Plex.
 
 <details>
 <summary>Click to view example output</summary>
 
 ```
-Welcome to Intro Editor for Plex! It looks like this is your first run, as config.json
+Welcome to Marker Editor for Plex! It looks like this is your first run, as config.json
 could not be found. Would you like to go through the first-time setup [y/n]? (default: y): y
 
 During this initial setup, you'll be asked a series of configuration questions. If a default
