@@ -167,6 +167,20 @@ Let the application figure out where the Plex data directory/database is, and us
 {}
 ```
 
+### "Safe mode"
+
+Point to a copy of your database, and disable preview thumbnails to avoid reading into the data directory. This would allow you to view existing markers (without thumbnails) and keep Plex running:
+
+```json
+{
+    "database" : "/path/to/com.plexapp.plugins.library.copy.db",
+    "features" : {
+        "previewThumbnails" : false,
+        "pureMode" : true
+    }
+}
+```
+
 ### Custom database
 
 If you don't want to run this application on your Plex database directly, but still want to make use of preview thumbnails, you can specify a custom database path:
@@ -176,6 +190,7 @@ If you don't want to run this application on your Plex database directly, but st
     "database" : "C:\\Test\\com.plexapp.plugins.library.db",
     "features" : {
         "previewThumbnails" : true
+    }
 }
 ```
 
