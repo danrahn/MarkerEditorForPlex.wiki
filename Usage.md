@@ -126,7 +126,7 @@ Key|Description|`Shift+Key`|`Alt+Key`|`Alt+Shift+Key`
 `c`|Change marker type to Credits|-|-|-
 `t`|Show/hide thumbnails|-|-|-
 
-`+`/`-` are the "big" modifiers, and `Shift` makes them bigger. Similarly, `]`/`[` are "small" modifiers, and `Shift` makes them smaller. `Alt` always multiplies by 5 the original timeframe by 5.
+`+`/`-` are the "big" modifiers, and `Shift` makes them bigger. Similarly, `]`/`[` are "small" modifiers, and `Shift` makes them smaller. `Alt` always multiplies by 5.
 
 
 ## Client Settings
