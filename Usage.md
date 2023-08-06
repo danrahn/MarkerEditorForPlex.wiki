@@ -15,6 +15,7 @@
     * [Adding Markers](#adding-a-marker)
     * [Editing Markers](#editing-a-marker)
     * [Deleting Markers](#deleting-a-marker)
+    * [Editing Shortcuts](#editing-shortcuts)
 * [Settings Dialog](#client-settings)
     * [Server Actions](#server-actions)
     * [Client Settings](#dark-mode)
@@ -23,6 +24,10 @@
     * [Bulk Add](#bulk-add)
     * [Bulk Shift](#bulk-shift)
     * [Bulk Delete](#bulk-delete)
+* [Library-wide Options](#library-wide-options)
+    * [Filtering](#filtering)
+    * [Import/Export](#importexport)
+    * [Nuke Section](#nuke-section)
 * [Marker Breakdown Graph](#marker-breakdown)
 * [Dealing with Purged Markers](#purged-markers)
 * [Updating Marker Editor for Plex](#updating-marker-editor)
@@ -104,6 +109,25 @@ As you would expect, clicking 'Delete' will delete the given marker, after confi
 ![DeleteConfirmation](https://user-images.githubusercontent.com/7410989/182747641-a851086f-6fe7-4326-acde-55babd30a81b.png)
 
 After which it will be removed from the table.
+
+## Shortcuts
+
+When editing/adding a marker timestamp, the following keyboard shortcuts are available:
+
+
+Key|Description|`Shift+Key`|`Alt+Key`|`Alt+Shift+Key`
+---|---|---|---|---
+`=` (`+`)|Add 10 seconds|Add 60 seconds|Add 50 seconds|Add 5 minutes
+`-`|Subtract 10 seconds|Subtract 60 seconds|Subtract 50 seconds|Subtract 5 minutes
+`]`|Add 1 second|Add 0.1 seconds|Add 5 seconds|Add 0.5 seconds
+`[`|Subtract 1 second|Subtract 0.1 seconds|Subtract 5 seconds|Subtract 0.5 seconds
+`\`|Round to nearest second|Round to nearest 0.1|Round to nearest 5|Round to nearest 0.5
+`i`|Change marker type to Intro|-|-|-
+`c`|Change marker type to Credits|-|-|-
+`t`|Show/hide thumbnails|-|-|-
+
+`+`/`-` are the "big" modifiers, and `Shift` makes them bigger. Similarly, `]`/`[` are "small" modifiers, and `Shift` makes them smaller. `Alt` always multiplies by 5 the original timeframe by 5.
+
 
 ## Client Settings
 
@@ -240,9 +264,11 @@ In all three cases, if a start/end time is yellow/red, hovering over the timesta
 
 ### Bulk Shift
 
-![BulkShift](https://user-images.githubusercontent.com/7410989/185811740-006ba13b-0d89-4574-9776-d3442a7fa10f.png)
+![BulkShift](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/c4dc76f0-13a7-4f87-a686-889220450e46)
 
 The bulk shift operation allows you to shift all markers for a given show/season by a set amount of time. Like the bulk add operation and modifying individual markers, the offset can be specified with either millisecond values or mm:ss[.000]. Adding a negative in front of the time will shift the markers backwards.
+
+If you only want to shift the start or end, but not both, you can check 'Shift start and end times separately', which will allow you to choose custom start and end shift times.
 
 There are two ways to attempt to apply the shift, 'Apply' and 'Force Apply', outlined below.
 
@@ -331,6 +357,68 @@ As the name implies, the Bulk Delete action allows you to delete all markers for
 </details>
 <br>
 
+## Library-wide Options
+
+The following options are available at the library-level, accessible via 'Section Options' at the top of the library listing:
+
+![SectionOptions](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/70e58882-a3e4-4661-9465-b33c1d83f8ba)
+
+### Filtering
+
+Clicking on 'Filter' will bring up a simple menu that allows you to filter results based on the number of intro and/or credits markers an item has:
+
+![FilterMenu](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/c59de381-941a-430c-b9f6-52db8ac11035)
+
+Filtering is pretty basic right now, simply letting you find items with a marker count less than, equal to, or greater than a given number. If a value is not provided, that marker type will not be filtered.
+
+### Import/Export
+
+Version 2.2 introduced basic import/export functionality, allowing you to save all markers in your database to a file that can then be imported at a later date. The import/export menu can be found under the 'More...' menu item shown above:
+
+![SectionOptionsMenu](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/bc823f70-bbca-4b69-a2a7-cf7b8fbc711c)
+
+The exported markers are tied to the movie's/episode's GUID, meaning that you could export markers from one server and import them into another server, as long as both servers/libraries used the same agent. 
+
+#### Export
+
+Clicking 'Export' will bring you to a confirmation screen, optionally allowing you to export markers from all libraries, not just the current one. From there, confirming 'Export' will download the exported marker file:
+
+![image](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/977c3a04-d84d-45a5-bd2a-014af0e8895c)
+
+
+#### Import
+
+In the same 'More...' menu, 'Import markers' will take you the Import screen:
+
+![ImportMenu](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/34a137b0-3e17-4cc9-b4da-da6c53162d18)
+
+There are three fields to fill out:
+
+* **Select a file**: 'Choose File' will open up a file picker, where you can select your previously exported file from your filesystem.
+* **Apply to all libraries**: This checkbox controls whether the markers in the imported file should be applied to all libraries or just the currently selected one. As mentioned above, the markers are tied to a Plex GUID, so as long as libraries are using the same agent, they can be applied to all libraries of the same type.
+* **Conflict Resolution Type**: This determines what to do when markers in the imported file conflict with existing markers. These options behave the same as the purged marker restoration options listed [below](#resolve-strategy).
+
+Once everything is in place, click 'Import' to import the markers. If the operation succeeded, you'll be taken to a screen summarizing what happened:
+
+![ImportSuccess](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/315b6274-280d-4b0d-956d-d57d7ea4d9e6)
+
+
+### Nuke Section
+
+If you want to delete all markers from a section, custom or otherwise, you can select 'Delete all markers' from the section options menu. As the name implies, this will delete _all_ markers from the library, in addition to wiping out any backup information associated with the library, meaning the operation cannot be undone:
+
+![Nuke](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/9fe23017-ba8d-408f-bf9d-eb35a724ccb2)
+
+Because of its destructive nature, you must type `DELETE` into the text field before confirming the action. A dropdown is also provided, allowing you to delete intro markers, credits markers, or both.
+
+One thing to note, however, is that this _won't_ get rid of Plex's intro detection data that is stored in the blobs database and as `extra_data` in the `media_parts` table of the main database. So for now, if you're hoping to delete all markers and start intro analysis from scratch, you'll have to do that yourself by running some variation of the following on your blobs database:
+
+```sql
+DELETE FROM blobs WHERE blob_type=5;
+```
+
+That will delete all intro detection data for all episodes in your server, allowing (and forcing) intro detection to run again when an episode is reanalyzed.
+
 ## Marker Breakdown
 
 Another feature of the Marker Editor is a high-level breakdown of marker counts in your library. If [`extendedMarkerStats`](configuration#extendedmarkerstats) is enabled, the breakdown should appear quickly. Otherwise, the application will scan all markers in the library to create the breakdown, which may take some time depending on the size of your library. Hovering over a particular segment will tell you the marker count that it represents
@@ -353,6 +441,8 @@ After selecting a library, there will be a 'Find Purges' button below 'Marker Br
 ![PurgeOverlay](https://user-images.githubusercontent.com/7410989/220214600-30951570-8a8f-4228-bdff-7f03cba85586.png)
 
 From there, you can choose whether to restore the missing markers or ignore them, at either the individual marker level, the show/movie level, or the entire library level. As one might expect, restoring will attempt to add the marker back to the database, while ignoring them will not add the marker back to the database, but instead prevent it from ever being displayed again.
+
+### Resolve Strategy
 
 In some cases, the markers that were purged overlap with existing markers, for example if you bulk-shifted intro markers 2 seconds because Plex showed the skip button too soon. In those cases, there are several resolution strategies that can be used:
 
