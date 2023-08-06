@@ -15,7 +15,7 @@
     * [Adding Markers](#adding-a-marker)
     * [Editing Markers](#editing-a-marker)
     * [Deleting Markers](#deleting-a-marker)
-    * [Editing Shortcuts](#editing-shortcuts)
+    * [Editing Shortcuts](#shortcuts)
 * [Settings Dialog](#client-settings)
     * [Server Actions](#server-actions)
     * [Client Settings](#dark-mode)
