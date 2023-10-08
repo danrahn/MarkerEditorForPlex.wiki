@@ -41,17 +41,17 @@
 
 ## Launching the Web App
 
-After following the [installation](installation) instructions (and optionally setting up your [config file](configuration)), you can launch the editor. If you downloaded and extracted the Windows executable, simply double-click `IntroEditorForPlex.exe`. Otherwise, you can launch the editor with `node`. Open a terminal/command prompt window, navigate to the IntroEditorForPlex folder, and run `node app.js`:
+After following the [installation](installation) instructions (and optionally setting up your [config file](configuration)), you can launch the editor. If you downloaded and extracted the Windows executable, simply double-click `MarkerEditorForPlex.exe`. Otherwise, you can launch the editor with `node`. Open a terminal/command prompt window, navigate to the MarkerEditorForPlex folder, and run `node app.js`:
 
 ```
-C:\Users\Username\Documents\IntroEditorForPlex> node app.js
+C:\Users\Username\Documents\MarkerEditorForPlex> node app.js
 ```
 
 
 If [`autoOpen`](configuration#autoopen) is enabled, a new browser tab should open. Otherwise, navigate to [host](configuration#host):[port](configuration#port) in your browser. If everything worked correctly, you should see something like the following:
 
 
-![IntroEditorForPlexLanding](https://user-images.githubusercontent.com/7410989/182742348-70304c2e-628e-4f8f-b454-f330e28f3616.png)
+![MarkerEditorForPlexLanding](https://user-images.githubusercontent.com/7410989/182742348-70304c2e-628e-4f8f-b454-f330e28f3616.png)
 
 If you only have a single TV Show library on your server, the library should already be selected:
 
@@ -121,7 +121,7 @@ In addition to raw timestamps, embedded chapter markers that Plex has analyzed c
 <details>
 <summary>Click for preview</summary>
 
-![MarkerEditChapters](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/c0c8b663-36e5-4d48-8af7-2f14d7aa4843)
+![MarkerEditChapters](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/c0c8b663-36e5-4d48-8af7-2f14d7aa4843)
 
 </details>
 
@@ -242,7 +242,7 @@ As you would expect, clicking the checkbox will check/uncheck the row, and click
 
 ### Bulk Add
 
-![BulkAdd](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/d3b8a68c-9a87-43d3-aaee-1eed155876a4)
+![BulkAdd](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/d3b8a68c-9a87-43d3-aaee-1eed155876a4)
 
 With the bulk add dialog, you can add a marker with the given timestamp to all episodes of a show or season. However, this may result in conflicts with existing markers, and there are several ways to handle those conflicts, selected via the Apply Action dropdown:
 
@@ -283,7 +283,7 @@ In all three cases, if a start/end time is yellow/red, hovering over the timesta
 
 In addition to the standard bulk add process above, markers can also be bulk added based on chapter data, assuming at least one episode being modified has chapter data available. Clicking the 'Chapter Mode' button will adjust the UI:
 
-![BulkAddChapterMode](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/565e0596-b8ba-4967-9f7b-b93e6fef457d)
+![BulkAddChapterMode](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/565e0596-b8ba-4967-9f7b-b93e6fef457d)
 
 The Baseline episode will be used to calculate markers for everything else in the customization table. Since there aren't any guarantees that a particular chapter will be shared across all episodes, there is some fuzzy matching involved. There are four levels of confidence:
 
@@ -297,13 +297,13 @@ In all the above cases, hovering over the title will show a tooltip explaining w
 <details>
 <summary>Expand for example</summary>
 
-![BulkAddChapterCustomizationTable](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/bef7f308-76fd-43b1-a4a5-a61559fe167d)
+![BulkAddChapterCustomizationTable](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/bef7f308-76fd-43b1-a4a5-a61559fe167d)
 
 </details>
 
 ### Bulk Shift
 
-![BulkShift](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/c4dc76f0-13a7-4f87-a686-889220450e46)
+![BulkShift](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/c4dc76f0-13a7-4f87-a686-889220450e46)
 
 The bulk shift operation allows you to shift all markers for a given show/season by a set amount of time. Like the bulk add operation and modifying individual markers, the offset can be specified with either millisecond values or mm:ss[.000]. Adding a negative in front of the time will shift the markers backwards.
 
@@ -391,7 +391,7 @@ As the name implies, the Bulk Delete action allows you to delete all markers for
 <details>
 <summary>(Expand to view bulk delete customization example)</summary>
 
-![BulkDeleteCustomize](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/24b15976-fef9-4a3e-83f5-54fadfaa63d9)
+![BulkDeleteCustomize](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/24b15976-fef9-4a3e-83f5-54fadfaa63d9)
 
 </details>
 <br>
@@ -400,25 +400,25 @@ As the name implies, the Bulk Delete action allows you to delete all markers for
 
 The following options are available at the library-level, accessible via 'Section Options' at the top of the library listing:
 
-![SectionOptions](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/70e58882-a3e4-4661-9465-b33c1d83f8ba)
+![SectionOptions](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/70e58882-a3e4-4661-9465-b33c1d83f8ba)
 
 ### Sorting/Filtering
 
 Clicking on 'Sort/Filter' will bring up a simple menu that allows you to filter results based on the number of intro and/or credits markers an item has, and sort by title, marker count, and marker percentage (TV libraries only):
 
-![SortFilterMenu](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/70c0ece7-9cc3-4230-928c-e35279538f32)
+![SortFilterMenu](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/70c0ece7-9cc3-4230-928c-e35279538f32)
 
 Both sorting and filtering is pretty basic right now, simply letting you find items with a marker count less than, equal to, or greater than a given number. If a value is not provided, that marker type will not be filtered.
 
 When a sort or filter is active, the button will be highlighted, with a tooltip describing the current sort/filter applied. Also, if any items have been filtered out of the current view, a filter icon will be visible, with a tooltip explaining how many items have been hidden:
 
-![FilteredView](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/5c3ee203-216b-4ce1-b3be-012112077560)
+![FilteredView](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/5c3ee203-216b-4ce1-b3be-012112077560)
 
 ### Import/Export
 
 Version 2.2 introduced basic import/export functionality, allowing you to save all markers in your database to a file that can then be imported at a later date. The import/export menu can be found under the 'More...' menu item shown above:
 
-![SectionOptionsMenu](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/bc823f70-bbca-4b69-a2a7-cf7b8fbc711c)
+![SectionOptionsMenu](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/bc823f70-bbca-4b69-a2a7-cf7b8fbc711c)
 
 The exported markers are tied to the movie's/episode's GUID, meaning that you could export markers from one server and import them into another server, as long as both servers/libraries used the same agent. 
 
@@ -426,14 +426,14 @@ The exported markers are tied to the movie's/episode's GUID, meaning that you co
 
 Clicking 'Export' will bring you to a confirmation screen, optionally allowing you to export markers from all libraries, not just the current one. From there, confirming 'Export' will download the exported marker file:
 
-![image](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/977c3a04-d84d-45a5-bd2a-014af0e8895c)
+![image](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/977c3a04-d84d-45a5-bd2a-014af0e8895c)
 
 
 #### Import
 
 In the same 'More...' menu, 'Import markers' will take you the Import screen:
 
-![ImportMenu](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/34a137b0-3e17-4cc9-b4da-da6c53162d18)
+![ImportMenu](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/34a137b0-3e17-4cc9-b4da-da6c53162d18)
 
 There are three fields to fill out:
 
@@ -443,14 +443,14 @@ There are three fields to fill out:
 
 Once everything is in place, click 'Import' to import the markers. If the operation succeeded, you'll be taken to a screen summarizing what happened:
 
-![ImportSuccess](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/315b6274-280d-4b0d-956d-d57d7ea4d9e6)
+![ImportSuccess](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/315b6274-280d-4b0d-956d-d57d7ea4d9e6)
 
 
 ### Nuke Section
 
 If you want to delete all markers from a section, custom or otherwise, you can select 'Delete all markers' from the section options menu. As the name implies, this will delete _all_ markers from the library, in addition to wiping out any backup information associated with the library, meaning the operation cannot be undone:
 
-![Nuke](https://github.com/danrahn/IntroEditorForPlex/assets/7410989/9fe23017-ba8d-408f-bf9d-eb35a724ccb2)
+![Nuke](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/9fe23017-ba8d-408f-bf9d-eb35a724ccb2)
 
 Because of its destructive nature, you must type `DELETE` into the text field before confirming the action. A dropdown is also provided, allowing you to delete intro markers, credits markers, or both.
 

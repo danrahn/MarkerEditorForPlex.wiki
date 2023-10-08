@@ -4,7 +4,7 @@
 
 ### Windows
 
-If you're running a 64-bit Windows OS, you can download the IntroEditorForPlex.vX.X.X-win64.zip from the latest [release](https://github.com/danrahn/IntroEditorForPlex/releases), and extract the contents to a new folder. If you have been using a previous release, you can overwrite any existing files, as your configuration and backup database won't be affected. From there, just double-click IntroEditorForPlex.exe, then move on to the [configuration instructions](configuration).
+If you're running a 64-bit Windows OS, you can download the MarkerEditorForPlex.vX.X.X-win64.zip from the latest [release](https://github.com/danrahn/MarkerEditorForPlex/releases), and extract the contents to a new folder. If you have been using a previous release, you can overwrite any existing files, as your configuration and backup database won't be affected. From there, just double-click MarkerEditorForPlex.exe, then move on to the [configuration instructions](configuration).
 
 There are also zipped sources available for use in the steps below if you can't or don't want to use the Windows executable.
 
@@ -36,18 +36,18 @@ There are multiple ways to use `git` to clone a GitHub project, outlined in GitH
 
 #### Direct Download
 
-If you don't want to set up `git`, you can download the latest version of the code directly [here](https://github.com/danrahn/IntroEditorForPlex/archive/refs/heads/main.zip), or navigate to Code > Download ZIP from the project home page:
+If you don't want to set up `git`, you can download the latest version of the code directly [here](https://github.com/danrahn/MarkerEditorForPlex/archive/refs/heads/main.zip), or navigate to Code > Download ZIP from the project home page:
 
 ![image](https://user-images.githubusercontent.com/7410989/182078898-1f140391-5c29-483b-9502-82860060d2b0.png)
 
 
-You can also download the zipped source from a specific release on the [releases page](https://github.com/danrahn/IntroEditorForPlex/releases).
+You can also download the zipped source from a specific release on the [releases page](https://github.com/danrahn/MarkerEditorForPlex/releases).
 
 After downloaded, simply extract it to the location of your choice.
 
 ### Install Node Packages
 
-Before running Intro Editor for Plex, additional dependencies must be installed, outlined in [package.json](https://github.com/danrahn/IntroEditorForPlex/blob/main/package.json). To install these, open a terminal/command prompt window, navigate to the IntroEditorForPlex folder, and run `npm install`.
+Before running Intro Editor for Plex, additional dependencies must be installed, outlined in [package.json](https://github.com/danrahn/MarkerEditorForPlex/blob/main/package.json). To install these, open a terminal/command prompt window, navigate to the MarkerEditorForPlex folder, and run `npm install`.
 
 <details>
 <summary>Click to see Windows commands</summary>
@@ -55,8 +55,8 @@ Before running Intro Editor for Plex, additional dependencies must be installed,
 ```
 C:\Users\Username>cd Documents\Programming
 
-C:\Users\Username\Documents\Programming>git clone https://github.com/danrahn/IntroEditorForPlex.git
-Cloning into 'IntroEditorForPlex'...
+C:\Users\Username\Documents\Programming>git clone https://github.com/danrahn/MarkerEditorForPlex.git
+Cloning into 'MarkerEditorForPlex'...
 remote: Enumerating objects: 1220, done.
 remote: Counting objects: 100% (389/389), done.
 remote: Compressing objects: 100% (243/243), done.
@@ -64,9 +64,9 @@ remote: Total 1220 (delta 249), reused 272 (delta 146), pack-reused 831
 Receiving objects: 100% (1220/1220), 496.45 KiB | 11.03 MiB/s, done.
 Resolving deltas: 100% (808/808), done.
 
-C:\Users\Username\Documents\Programming>cd IntroEditorForPlex
+C:\Users\Username\Documents\Programming>cd MarkerEditorForPlex
 
-C:\Users\Username\Documents\Programming\IntroEditorForPlex>npm install
+C:\Users\Username\Documents\Programming\MarkerEditorForPlex>npm install
 
 added 110 packages, and audited 111 packages in 2s
 
@@ -84,8 +84,8 @@ Commands are identical on Linux (and macOS), but a forward slash is used to navi
 
 ```
 username@DESKTOP:~$ cd Documents/Programming
-username@DESKTOP:~/Documents/Programming$ git clone https://github.com/danrahn/IntroEditorForPlex.git
-Cloning into 'IntroEditorForPlex'...
+username@DESKTOP:~/Documents/Programming$ git clone https://github.com/danrahn/MarkerEditorForPlex.git
+Cloning into 'MarkerEditorForPlex'...
 remote: Enumerating objects: 1220, done.
 remote: Counting objects: 100% (389/389), done.
 remote: Compressing objects: 100% (243/243), done.
@@ -93,9 +93,9 @@ remote: Total 1220 (delta 249), reused 272 (delta 146), pack-reused 831
 Receiving objects: 100% (1220/1220), 496.45 KiB | 12.11 MiB/s, done.
 Resolving deltas: 100% (808/808), done.
 
-username@DESKTOP:~/Documents/Programming$ cd IntroEditorForPlex/
+username@DESKTOP:~/Documents/Programming$ cd MarkerEditorForPlex/
 
-username@DESKTOP:~/Documents/Programming/IntroEditorForPlex$ npm install
+username@DESKTOP:~/Documents/Programming/MarkerEditorForPlex$ npm install
 
 added 110 packages, and audited 111 packages in 5s
 

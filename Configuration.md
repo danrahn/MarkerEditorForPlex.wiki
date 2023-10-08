@@ -1,6 +1,6 @@
 # Configuring Marker Editor for Plex
 
-The editor's settings are saved to `config.json` alongside the main program. An example configuration can be found in [`config.example.json`](https://github.com/danrahn/IntroEditorForPlex/blob/main/config.example.json). All fields have default values as outlined below, so a minimal `config.json` could simple be the empty `{}`:
+The editor's settings are saved to `config.json` alongside the main program. An example configuration can be found in [`config.example.json`](https://github.com/danrahn/MarkerEditorForPlex/blob/main/config.example.json). All fields have default values as outlined below, so a minimal `config.json` could simple be the empty `{}`:
 
 ```json
 {
@@ -34,7 +34,7 @@ is available, it will be provided in parentheses, and pressing 'Enter' will sele
 
 If you are asked to provide a path, provide it without quotes or other escaped characters.
 
-For more information about what these settings control, see https://github.com/danrahn/IntroEditorForPlex/wiki/Configuration
+For more information about what these settings control, see https://github.com/danrahn/MarkerEditorForPlex/wiki/Configuration
 
 Press Enter to continue to configuration (Ctrl+C to cancel at any point):
 
