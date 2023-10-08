@@ -25,7 +25,7 @@
 * [Bulk Operations](#bulk-operations)
     * [Common Actions](#common-features)
     * [Bulk Add](#bulk-add)
-    * [Bulk Add](#bulk-add-from-chapters)
+    * [Bulk Add (From Chapters)](#bulk-add-from-chapters)
     * [Bulk Shift](#bulk-shift)
     * [Bulk Delete](#bulk-delete)
 * [Library-wide Options](#library-wide-options)
