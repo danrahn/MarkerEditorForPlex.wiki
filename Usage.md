@@ -143,6 +143,10 @@ Key|Description|`Shift+Key`|`Alt+Key`|`Alt+Shift+Key`
 
 `+`/`-` are the "big" modifiers, and `Shift` makes them bigger. Similarly, `]`/`[` are "small" modifiers, and `Shift` makes them smaller. `Alt` always multiplies by 5.
 
+### Negative Timestamps
+
+In most scenarios, negative timestamps can also be used to indicate an offset from the end of an episode. E.g. if you want to bulk add a Credits marker to a season that covers the last 30 seconds of the episode, you could enter `-0:30` for the start time and `-0` for the end time.
+
 
 ## Client Settings
 
