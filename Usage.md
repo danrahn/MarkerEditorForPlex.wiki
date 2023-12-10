@@ -108,9 +108,9 @@ Just like adding a marker, click the green 'Confirm Edit' check icon to commit t
 
 ## Deleting a Marker
 
-As you would expect, clicking 'Delete' will delete the given marker, after confirmation that you want to do so:
+As you would expect, clicking 'Delete' will delete the given marker, after confirming that you want to do so:
 
-![DeleteConfirmation](https://user-images.githubusercontent.com/7410989/182747641-a851086f-6fe7-4326-acde-55babd30a81b.png)
+![DeleteConfirmation](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/5508e764-5d7f-496d-b1ed-0fe05443767c)
 
 After which it will be removed from the table.
 
