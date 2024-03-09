@@ -14,7 +14,13 @@ The editor's settings are saved to `config.json` alongside the main program. An 
         "extendedMarkerStats" : true,
         "previewThumbnails" : true,
         "preciseThumbnails" : false
-    }
+    },
+    "pathMappings": [
+        {
+            "from": "Z:\\",
+            "to": "/mnt/data"
+        }
+    ]
 }
 ```
 
@@ -27,19 +33,22 @@ While you can create config.json yourself, the first time the application runs i
 
 ```
 Welcome to Marker Editor for Plex! It looks like this is your first run, as config.json
-could not be found. Would you like to go through the first-time setup [y/n]? (default: y): y
+could not be found. Would you like to go through the first-time setup [y/n]? (default: y):
 
 During this initial setup, you'll be asked a series of configuration questions. If a default
 is available, it will be provided in parentheses, and pressing 'Enter' will select that value.
 
 If you are asked to provide a path, provide it without quotes or other escaped characters.
 
+NOTE: the user account running this program must have read access to the database to view
+      markers, and write access to add, edit, or delete markers.
+
 For more information about what these settings control, see https://github.com/danrahn/MarkerEditorForPlex/wiki/Configuration
 
 Press Enter to continue to configuration (Ctrl+C to cancel at any point):
 
-Plex data directory path (default: auto): P:\Plex\Plex Media Server
-Plex database path (default: auto):
+Plex data directory path (default: auto, -1 to skip): P:\Plex\Plex Media Server
+Plex database path (default: auto, -1 to skip):
 Editor host (default: localhost): 192.168.1.2
 Editor port (default: 3232):
 Server log level (see wiki for available values) (default: Info): DarkVerbose
@@ -52,6 +61,23 @@ on-the-fly with ffmpeg. While Plex's thumbnails can be retrieved much faster
 and use fewer resources, they are far less accurate, and are not available if
 they are disabled in your library.
 Do you want to use Plex's generated thumbnails (y), or ffmpeg (n) [y/n]? (default: y): n
+
+Path Mappings:
+If you're running Marker Editor and Plex Media Server on different devices, file paths
+may be different between this machine and what's in Plex's database. If so, FFmpeg
+generated thumbnails won't work. However, you can specify path mappings below to replace
+path prefixes (e.g. replace 'Z:\Media\Movies' with '/mnt/Media/Movies').
+
+NOTE: Path mappings are case-sensitive.
+
+Do you want to add a path mapping [y/n]? (default: n): y
+Map from: /mnt/data
+Map to: Z:\
+WARN: 'from' path does not end with a path separator, but
+      'to' path does. Is that intentional?
+Confirm mapping from '/mnt/data' to 'Z:\' [y/n]? (default: y):
+Mapping added!
+Do you want to add another path mapping [y/n]? (default: n):
 ```
 
 </details>
@@ -95,6 +121,12 @@ Determines the level of logging to the console, both server- and client-side. Va
 A dictionary of toggleable settings, as outlined [below](#feature-settings).
 
 ---
+
+### `pathMappings`
+
+An array of `"from"`/`"to"` mappings that will be used if [`preciseThumbnails`](configuration#precisethumbnails) are enabled. This is useful if you're running Marker Editor on a different machine than your Plex Server, file paths aren't the same between them, and you still want to use FFMpeg-based thumbnails.
+
+See an example scenario [below](#custom-path-mappings).
 
 ## Feature Settings
 
@@ -174,6 +206,31 @@ If you don't want to run this application on your Plex database directly, but st
     "features" : {
         "previewThumbnails" : true
     }
+}
+```
+
+### Custom Path Mappings
+
+
+If your server is running on Windows and you have two networked media drives, `Y:\` and `Z:\`, but you're running Marker Editor on a Linux machine with your media mounted under `/mnt/data1` and `/mnt/data2`, the following would ensure the database's Windows-based paths are converted to paths that are available on your Linux machine, allowing FFMpeg-based thumbnails to still work:
+
+```json
+{
+    "database" : "/path/to/com.plexapp.plugins.library.db",
+    "features" : {
+        "previewThumbnails" : true,
+        "preciseThumbnails" : true
+    },
+    "pathMappings" : [
+        {
+            "from" : "Y:\\",
+            "to" : "/mnt/data1/"
+        },
+        {
+            "from" : "Z:\\",
+            "to" : "/mnt/data2/"
+        }
+    ]
 }
 ```
 

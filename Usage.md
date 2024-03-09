@@ -17,7 +17,7 @@
     * [Adding Markers](#adding-a-marker)
     * [Editing Markers](#editing-a-marker)
     * [Deleting Markers](#deleting-a-marker)
-    * [Chatper-Based Markers](#chapter-based-markers)
+    * [Chapter-Based Markers](#chapter-based-markers)
     * [Editing Shortcuts](#shortcuts)
 * [Settings Dialog](#client-settings)
     * [Server Actions](#server-actions)
@@ -41,7 +41,14 @@
 
 ## Launching the Web App
 
-After following the [installation](installation) instructions (and optionally setting up your [config file](configuration)), you can launch the editor. If you downloaded and extracted the Windows executable, simply double-click `MarkerEditorForPlex.exe`. Otherwise, you can launch the editor with `node`. Open a terminal/command prompt window, navigate to the MarkerEditorForPlex folder, and run `node app.js`:
+After following the [installation](installation) instructions (and optionally setting up your [config file](configuration)), you can launch the editor. If you downloaded and extracted a package from the [releases page](https://github.com/danrahn/MarkerEditorForPlex/releases) simply run that executable. On some systems, you may need to first open a terminal window, `cd` to the directory with `MarkerEditorForPlex`, and then run the binary:
+
+```
+~ $ cd /path/to/MarkerEditorForPlex
+MarkerEditorForPlex $ ./MarkerEditor
+```
+
+If you are running from source, you can launch the editor with `node`. Open a terminal/command prompt window, navigate to the MarkerEditorForPlex folder, and run `node app.js`:
 
 ```
 C:\Users\Username\Documents\MarkerEditorForPlex> node app.js
@@ -152,7 +159,7 @@ In most scenarios, negative timestamps can also be used to indicate an offset fr
 
 There are several client-side settings that can be configured by clicking on the cog next to the main web app title:
 
-![SettingsDialog](https://user-images.githubusercontent.com/7410989/182747916-9d92e78d-3ffb-4010-a065-94203d81a998.png)
+![SettingsDialog](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/0a8d60ca-35aa-4970-af2f-ff79e0db8509)
 
 ### Server Actions
 
@@ -215,6 +222,12 @@ If enabled, preview thumbnails will load automatically for the current timestamp
 Even if [`extendedMarkerStats`](configuration#extendedmarkerstats) are enabled, you might not care about all the extra information right now. Disabling this will show simpler data in the right column of results, only showing the number of episodes in a show/season instead of full marker statistics:
 
 ![BasicDetails](https://user-images.githubusercontent.com/7410989/182749022-c391e8b8-3215-4728-b51e-cb9ab68d43fd.png)
+
+### Remember User Choices
+
+This setting determines how "sticky" your choices are. As an example, the bulk add dialog defaults to timestamp-based intro markers, and the add will fail if any markers overlap with existing ones. If Remember User Choices is set to "Don't Remember," those defaults will be applied every time the bulk add dialog is launched. However, if set to "Per Session," any modifications to the default options will be remembered until the browser tab is closed or refreshed. As you would expect, setting this to "Across Sessions" will remember your choices across browser sessions.
+
+Currently, this setting affects bulk actions (add, shift, delete) as well as adding individual markers.
 
 ### Log Level
 
@@ -287,7 +300,7 @@ In all three cases, if a start/end time is yellow/red, hovering over the timesta
 
 In addition to the standard bulk add process above, markers can also be bulk added based on chapter data, assuming at least one episode being modified has chapter data available. Clicking the 'Chapter Mode' button will adjust the UI:
 
-![BulkAddChapterMode](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/565e0596-b8ba-4967-9f7b-b93e6fef457d)
+![BulkAddChapterMode](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/0da79385-dcca-46ba-8334-34db5b435683)
 
 The Baseline episode will be used to calculate markers for everything else in the customization table. Since there aren't any guarantees that a particular chapter will be shared across all episodes, there is some fuzzy matching involved. There are four levels of confidence:
 
@@ -304,6 +317,8 @@ In all the above cases, hovering over the title will show a tooltip explaining w
 ![BulkAddChapterCustomizationTable](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/bef7f308-76fd-43b1-a4a5-a61559fe167d)
 
 </details>
+
+However, there may be scenarios where the fuzzy matching doesn't match chapters correctly. In this case, there's also the option to force index matches. This means that regardless of the underlying timestamps, the same chapter number will be used across all episodes. That is, if the baseline is using the 10th chapter, all other episodes will also use the 10th chapter, even if there is another chapter that more closely matches the baseline chapter's timestamp.
 
 ### Bulk Shift
 

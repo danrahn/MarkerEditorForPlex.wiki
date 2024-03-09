@@ -2,11 +2,9 @@
 
 ## Pre-built Packages
 
-### Windows
+Pre-built packages are available for some common platforms. If a package is available for your system, you can download the MarkerEditor.vX.X.X-{platform}-{architecture} that matches your system from the latest [release](https://github.com/danrahn/MarkerEditorForPlex/releases) and extract the contents to a new folder. If you have been using a previous release, it's recommended to first remove the `node_modules` folder, and you can overwrite any existing files, as your configuration and backup database won't be affected.
 
-If you're running a 64-bit Windows OS, you can download the MarkerEditorForPlex.vX.X.X-win64.zip from the latest [release](https://github.com/danrahn/MarkerEditorForPlex/releases), and extract the contents to a new folder. If you have been using a previous release, you can overwrite any existing files, as your configuration and backup database won't be affected. From there, just double-click MarkerEditorForPlex.exe, then move on to the [configuration instructions](configuration).
-
-There are also zipped sources available for use in the steps below if you can't or don't want to use the Windows executable.
+> **NOTE**: Only the Windows x64 package has been heavily vetted. Other platforms only have minimal validation.
 
 ### Docker
 
@@ -21,7 +19,8 @@ See [configuring Docker](configuration#docker) for more details.
 
 ## From Source
 
-If you're not running Windows, or want to build the code yourself, you can follow the steps below.
+If a pre-built package is not available for your system, or want to build the code yourself, you can follow the steps below.
+
 ### Prerequisites
 
 For this application to run, you need to install [Node.js](https://nodejs.org/en/download/). Either the LTS or Current version will work, though LTS is likely to be more stable. Note that this project does have dependencies on native modules (sqlite3), so if during the installation you are prompted to install tools for native modules, you should choose to do so. If you don't have all the prerequisites already installed (e.g. Visual Studio build tools on Windows), the installation process will take some time.
@@ -47,7 +46,7 @@ After downloaded, simply extract it to the location of your choice.
 
 ### Install Node Packages
 
-Before running Intro Editor for Plex, additional dependencies must be installed, outlined in [package.json](https://github.com/danrahn/MarkerEditorForPlex/blob/main/package.json). To install these, open a terminal/command prompt window, navigate to the MarkerEditorForPlex folder, and run `npm install`.
+Before running Marker Editor, additional dependencies must be installed, outlined in [package.json](https://github.com/danrahn/MarkerEditorForPlex/blob/main/package.json). To install these, open a terminal/command prompt window, navigate to the MarkerEditorForPlex folder, and run `npm install`.
 
 <details>
 <summary>Click to see Windows commands</summary>
