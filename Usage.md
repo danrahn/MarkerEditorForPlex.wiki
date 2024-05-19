@@ -20,6 +20,7 @@
     * [Chapter-Based Markers](#chapter-based-markers)
     * [Editing Shortcuts](#editing-shortcuts)
     * [Navigation Shortcuts](#navigation-shortcuts)
+    * [Negative Timestamps](#negative-timestamps)
 * [Settings Dialog](#settings-dialog)
     * [Server Actions](#server-actions)
     * [Client Settings](#dark-mode)
