@@ -1,35 +1,35 @@
-# Configuring Marker Editor for Plex
-
-The editor's settings are saved to `config.json` alongside the main program. An example configuration can be found in [`config.example.json`](https://github.com/danrahn/MarkerEditorForPlex/blob/main/config.example.json). All fields have default values as outlined below, so a minimal `config.json` could simple be the empty `{}`:
-
-```json
-{
-    "dataPath" : "/optional/path/to/data/directory",
-    "database" : "/optional/path/to/com.plexapp.plugins.library.db",
-    "host" : "localhost",
-    "port" : 3232,
-    "logLevel" : "DarkInfo",
-    "features" : {
-        "autoOpen" : true,
-        "extendedMarkerStats" : true,
-        "previewThumbnails" : true,
-        "preciseThumbnails" : false
-    },
-    "pathMappings": [
-        {
-            "from": "Z:\\",
-            "to": "/mnt/data"
-        }
-    ]
-}
-```
+# Configuring Marker Editor
 
 ## First Run
 
-While you can create config.json yourself, the first time the application runs it should detect that config.json is missing and ask if you want to interactively configure Marker Editor for Plex.
+The first time you use Marker Editor, the application should automatically launch a browser tab, taking you to the server settings dialog:
 
 <details>
-<summary>Click to view example output</summary>
+<summary>First run configuration dialog</summary>
+
+![Client-side server configuration](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/2c63e7e1-ba03-4790-85d4-31db24349691)
+
+</details>
+
+&nbsp;
+
+You can hover over the question mark icon to get more information about what each specific setting controls, or see the [descriptions below](#main-settings).
+
+Edit the settings as necessary (in many cases, the default values will be enough to get started with Marker Editor), and click "Apply". If all values are valid, you should see a "Settings applied" message, and clicking reload or refreshing the page should take you to the editor.
+
+If you are not able to access a browser on the machine running Marker Editor, you have a couple options:
+
+* Start Marker Editor with `--cli-setup`. This will force Marker Editor to enter the command-line setup mode. See [CLI Fallback](#cli-fallback).
+* Manually create `config.json` in the root directory of this application. See [Config.json](#configjson).
+
+---
+
+### CLI Fallback
+
+If you cannot access the default host:port (`http://localhost:3232`), or prefer CLI setup, you can instead use the CLI setup wizard. To do this, start the application with `--cli-setup` (e.g. `node app.js --cli-setup` if running from source, `./MarkerEditor --cli-setup` for Unix-based operating systems, or `.\MarkerEditor.exe --cli-setup` on Windows).
+
+<details>
+<summary>Click to view example --cli-setup output</summary>
 
 ```
 Welcome to Marker Editor for Plex! It looks like this is your first run, as config.json
@@ -82,73 +82,77 @@ Do you want to add another path mapping [y/n]? (default: n):
 
 </details>
 
+---
+
 ## Main Settings
 
 If you don't go through the first-run steps, or want to tweak your configuration after the fact, open (or create) `config.json` in a text editor, and set the following fields if different from the default:
 
-### `dataPath`
+### Data Path
 
-This is the full path to the Plex [data directory](https://support.plex.tv/articles/202915258-where-is-the-plex-media-server-data-directory-located/). This is only necessary if the application can't find the data directory automatically. It's also optional if `previewThumbnails` are disabled. Note that for Windows paths, backslashes (`\`) must be escaped, e.g. `"C:\\Path\\To\\Plex Media Server"`.
-
----
-
-### `database`
-
-The full path to the Plex database, which will be `com.plexapp.plugins.library.db` within the `Plug-in Support/Databases` folder, within the Plex data directory. Optional if `dataPath` is supplied, or `dataPath` is found automatically by the application. Providing an explicit path can be useful for testing if you want to run this application on a copy of your database before running it against the real thing.
+`dataPath` in config.json. This is the full path to the Plex [data directory](https://support.plex.tv/articles/202915258-where-is-the-plex-media-server-data-directory-located/). This is only necessary if the application can't find the data directory automatically. It's also optional if `previewThumbnails` are disabled. Note that for Windows paths, backslashes (`\`) must be escaped, e.g. `"C:\\Path\\To\\Plex Media Server"`.
 
 ---
 
-### `host`
+### Database File
 
-The hostname Node will listen on. Defaults to `localhost`, but could be changed to e.g. the machine's LAN IP if you want to modify markers on a different device on your local network. Note that this application has no authentication/safeguards, so be careful about how widely you expose the application.
-
----
-
-### `port`
-
-The port the server will listen on. Defaults to 3232.
+`database` in config.json. The full path to the Plex database. If a folder is provided, the application will look for `com.plexapp.plugins.library.db` within that folder. By default, looks in `Plug-in Support/Databases` within the Plex data directory. Optional if `dataPath` is supplied, or `dataPath` is found automatically by the application. Providing an explicit path can be useful for testing if you want to run this application on a copy of your database before running it against the real thing.
 
 ---
 
-### `logLevel`
+### Listen Host
 
-Determines the level of logging to the console, both server- and client-side. Valid values are `TMI`, `Verbose`, `Info`, `Warn`, and `Error`, with a default of `Info` (i.e. show only `Info` and higher messages). Output is color-coded for consoles that support it, so `Dark` can be prefixed to any log level option to force a dark themed color scheme if it can't be detected automatically (e.g. `DarkVerbose`).
-
----
-
-### `features`
-
-A dictionary of toggleable settings, as outlined [below](#feature-settings).
+`host` in config.json. The hostname Node will listen on. Defaults to `localhost`, but could be changed to e.g. the machine's LAN IP if you want to modify markers on a different device on your local network. Note that this application has no authentication/safeguards, so be careful about how widely you expose the application.
 
 ---
 
-### `pathMappings`
+### Listen Port
 
-An array of `"from"`/`"to"` mappings that will be used if [`preciseThumbnails`](configuration#precisethumbnails) are enabled. This is useful if you're running Marker Editor on a different machine than your Plex Server, file paths aren't the same between them, and you still want to use FFMpeg-based thumbnails.
+`port` in config.json. The port the server will listen on. Defaults to 3232. Must be between 1 and 65535 (inclusive). A value greater than 1024 is highly recommended.
+
+---
+
+### Log Level
+
+`logLevel` in config.json. Determines the level of logging to the console, both server- and client-side. Valid values are `TMI`, `Verbose`, `Info`, `Warn`, and `Error`, with a default of `Info` (i.e. show only `Info` and higher messages). Output is color-coded for consoles that support it, so `Dark` can be prefixed to any log level option to force a dark themed color scheme if it can't be detected automatically (e.g. `DarkVerbose`).
+
+---
+
+### Features
+
+`features` in config.json. A dictionary of toggleable settings, as outlined [below](#feature-settings).
+
+---
+
+### Path Mappings
+
+`pathMappings` in config.json. An array of `"from"`/`"to"` mappings that will be used if [`preciseThumbnails`](configuration#use-ffmpeg-thumbnails) are enabled. This is useful if you're running Marker Editor on a different machine than your Plex Server, file paths aren't the same between them, and you still want to use FFMpeg-based thumbnails.
 
 See an example scenario [below](#custom-path-mappings).
 
 ## Feature Settings
 
-### `autoOpen`
+### Open Browser on Launch
 
-If `true`, automatically opens the application in your default browser after startup. If not provided, defaults to `true`.
-
----
-
-### `extendedMarkerStats`
-
-Gathers statistics about all markers in the database on startup to compile per library/show/season marker data. It's recommended to keep this enabled, but can increase boot time and memory footprint with large libraries.
+`autoOpen` in config.json. If `true`, automatically opens the application in your default browser after startup. If not provided, defaults to `true`.
 
 ---
 
-### `previewThumbnails`
+### Extended Marker Statistics
 
-Determines whether the application should retrieve preview thumbnails when adding/editing markers to give a visual guide of where you are in a video. If enabled (the default), the retrieval method depends on [`preciseThumbnails`](configuration#precisethumbnails) below.
+`extendedMarkerStats` in config.json. Gathers statistics about all markers in the database on startup to compile per library/show/season marker data. It's recommended to keep this enabled, but can increase boot time and memory footprint with large libraries.
 
-### `preciseThumbnails`
+---
 
-Determines how to retrieve preview thumbnails if [`previewThumbnails`](configuration#previewthumbnails) is enabled:
+### Use Preview Thumbnails
+
+`previewThumbnails` in config.json. Determines whether the application should retrieve preview thumbnails when adding/editing markers to give a visual guide of where you are in a video. If enabled (the default), the retrieval method depends on [`preciseThumbnails`](configuration#use-ffmpeg-for-thumbnails) below.
+
+---
+
+### Use FFmpeg for Thumbnails
+
+`preciseThumbnails` in config.json. Determines how to retrieve preview thumbnails if [`previewThumbnails`](configuration#use-preview-thumbnails) is enabled:
 
 * If `false` (the default), attempts to use the [video preview thumbnails](https://support.plex.tv/articles/202197528-video-preview-thumbnails/) that Plex generates to retrieve the thumbnail closest to the current timestamp. This won't work if preview thumbnails are disabled for a library, and its usefulness decreases if you've increased [`GenerateBIFFrameInterval`](https://support.plex.tv/articles/201105343-advanced-hidden-server-settings/). It is also less useful if your media has a high keyframe interval and `GenerateBIFKeyframesOnly` is set to the default of `true`, as the gap between thumbnails widens, making it harder to pinpoint a specific point in time within the editor.
 * If `true`, uses [`ffmpeg`](https://ffmpeg.org/) to generate thumbnails on-the-fly, with 100ms accuracy. While much more accurate than the option above, it requires `ffmpeg` to be in your path, and can take significantly more time to generate versus the near immediate retrieval of the pre-generated preview thumbnails.
@@ -156,6 +160,32 @@ Determines how to retrieve preview thumbnails if [`previewThumbnails`](configura
 > **Note**: `preciseThumbnails` has not been tested in a Docker environment, so support (or lack thereof) is provided as-is. It should work in theory as long as `ffmpeg` is available and media paths are identical, but as mentioned, it is untested.
 
 ---
+
+## Config.json
+
+The editor's settings are saved to `config.json` alongside the main program. While these settings can be configured in the browser or via [`--cli-setsup`](#cli-fallback), `config.json` can also be edited directly. An example configuration can be found in [`config.example.json`](https://github.com/danrahn/MarkerEditorForPlex/blob/main/config.example.json). All fields have default values as outlined below, so a minimal `config.json` could simple be the empty `{}`:
+
+```json
+{
+    "dataPath" : "/optional/path/to/data/directory",
+    "database" : "/optional/path/to/com.plexapp.plugins.library.db",
+    "host" : "localhost",
+    "port" : 3232,
+    "logLevel" : "DarkInfo",
+    "features" : {
+        "autoOpen" : true,
+        "extendedMarkerStats" : true,
+        "previewThumbnails" : true,
+        "preciseThumbnails" : false
+    },
+    "pathMappings": [
+        {
+            "from": "Z:\\",
+            "to": "/mnt/data"
+        }
+    ]
+}
+```
 
 ## Docker
 

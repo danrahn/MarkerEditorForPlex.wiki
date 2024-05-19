@@ -18,10 +18,12 @@
     * [Editing Markers](#editing-a-marker)
     * [Deleting Markers](#deleting-a-marker)
     * [Chapter-Based Markers](#chapter-based-markers)
-    * [Editing Shortcuts](#shortcuts)
-* [Settings Dialog](#client-settings)
+    * [Editing Shortcuts](#editing-shortcuts)
+    * [Navigation Shortcuts](#navigation-shortcuts)
+* [Settings Dialog](#settings-dialog)
     * [Server Actions](#server-actions)
     * [Client Settings](#dark-mode)
+    * [Server Settings](#server-settings)
 * [Bulk Operations](#bulk-operations)
     * [Common Actions](#common-features)
     * [Bulk Add](#bulk-add)
@@ -55,7 +57,7 @@ C:\Users\Username\Documents\MarkerEditorForPlex> node app.js
 ```
 
 
-If [`autoOpen`](configuration#autoopen) is enabled, a new browser tab should open. Otherwise, navigate to [host](configuration#host):[port](configuration#port) in your browser. If everything worked correctly, you should see something like the following:
+If [`autoOpen`](configuration#open-browser-on-launch) is enabled, a new browser tab should open. Otherwise, navigate to [host](configuration#listen-host):[port](configuration#listen-port) in your browser. If everything worked correctly, you should see something like the following:
 
 
 ![MarkerEditorForPlexLanding](https://user-images.githubusercontent.com/7410989/182742348-70304c2e-628e-4f8f-b454-f330e28f3616.png)
@@ -70,7 +72,7 @@ After selecting a library, you can search for a show or movie in that library. I
 
 ![SearchResults](https://user-images.githubusercontent.com/7410989/182743325-13632760-9230-426e-ad9d-e07cb55884dd.png)
 
-From there, for TV libraries you can click on a show to view its individual seasons. Also note the right-hand side, which shows some overall stats about the markers of a show. This will only be visible if [`extendedMarkerStats`](configuration#extendedmarkerstats) is enabled. In the example above, we see that 153 of 156 episodes have at least one marker. In the example below (after clicking on the show), we see that it's the two specials and one episode from season 1 that don't have any markers:
+From there, for TV libraries you can click on a show to view its individual seasons. Also note the right-hand side, which shows some overall stats about the markers of a show. This will only be visible if [`extendedMarkerStats`](configuration#extended-marker-statistics) is enabled. In the example above, we see that 153 of 156 episodes have at least one marker. In the example below (after clicking on the show), we see that it's the two specials and one episode from season 1 that don't have any markers:
 
 ![SearchSeasons](https://user-images.githubusercontent.com/7410989/182743665-0dd622f0-577c-4c8e-85de-8f99dcf93c1e.png)
 
@@ -90,16 +92,16 @@ After navigating to the movie/episode you want to add a marker to, click 'Add Ma
 
 ![AddMarkerInitial](https://user-images.githubusercontent.com/7410989/220212172-719be535-9bcc-4ab4-afac-f8c7b309ee09.png)
 
-If [`previewThumbnails`](configuration#previewthumbnails) are enabled and the item has thumbnails available, there will be two thumbnail images in addition to the main text boxes. Pressing Enter in the text box will refresh the thumbnail, or you can enable [auto load](usage#auto-load-thumbnails) to have them refresh automatically after a short (250ms) delay. If preview thumbnails are enabled but aren't helpful in your given situation, you can click 'Hide Thumbs' to get rid of them.
+If [`previewThumbnails`](configuration#use-preview-thumbnails) are enabled and the item has thumbnails available, there will be two thumbnail images in addition to the main text boxes. Pressing Enter in the text box will refresh the thumbnail, or you can enable [auto load](usage#auto-load-thumbnails) to have them refresh automatically after a short (250ms) delay. If preview thumbnails are enabled but aren't helpful in your given situation, you can click 'Hide Thumbs' to get rid of them.
 
-> **Note**: If [`preciseThumbnails`](configuration#precisethumbnails) are not enabled, thumbnails will not be exact. Plex defaults to thumbnail previews every 2 seconds, so the thumbnail image at 2.001 will be the same as the one at 3.999. Additionally, if Plex's advanced [`GenerateBIFKeyframesOnly`](https://support.plex.tv/articles/201105343-advanced-hidden-server-settings/) setting is enabled (which it is by default), thumbnails may be even more sparse if the video has a longer keyframe interval.
+> **Note**: If [`preciseThumbnails`](configuration#use-ffmpeg-for-thumbnails) are not enabled, thumbnails will not be exact. Plex defaults to thumbnail previews every 2 seconds, so the thumbnail image at 2.001 will be the same as the one at 3.999. Additionally, if Plex's advanced [`GenerateBIFKeyframesOnly`](https://support.plex.tv/articles/201105343-advanced-hidden-server-settings/) setting is enabled (which it is by default), thumbnails may be even more sparse if the video has a longer keyframe interval.
 
 When setting the timestamps, two syntaxes are supported, plain milliseconds, and hh:mm:ss.000. A marker at exactly one hour could be either `3600000` or `1:00:00`, 2 minutes could be `120000` or `2:00`, and 4.5 seconds could be `4500`, `0:04.500`, or just `4.5`.
 In this case, I want to create a marker to skip the "previously on XYZ" segment at the beginning of the video, which starts at 0, and ends at around 35 seconds:
 
 ![AddMarkerConfirm](https://user-images.githubusercontent.com/7410989/220212285-8842d5e0-1437-4fc4-a817-1c189e63fb4c.png)
 
-In addition to the timestamps, on the left is a dropdown for the type of marker, intro or credits. If 'credits' is selected and the end of the marker is the end of the file (Ctrl+Shift+E to auto-populate it), the marker will be considered 'final', meaning Plex will use it to calculate watch status (if enabled), as well as end-of-playback behavior (e.g. send you to the PostPlay screen once it's hit). Once I click the green checkbox to confirm the addition, it gets added to the table, and as mentioned above, hovering over the 'Date Added' will give you specifics about when the marker was modified:
+In addition to the timestamps, on the left is a dropdown for the type of marker, intro or credits. If 'credits' is selected and the end of the marker is the end of the file (Ctrl+Shift+E to auto-populate it, or enter `-0`), the marker will be considered 'final', meaning Plex will use it to calculate watch status (if enabled), as well as end-of-playback behavior (e.g. send you to the PostPlay screen once it's hit). Once I click the green checkbox to confirm the addition, it gets added to the table, and as mentioned above, hovering over the 'Date Added' will give you specifics about when the marker was modified:
 
 ![AddMarkerAdded](https://user-images.githubusercontent.com/7410989/220212741-d2851ac3-3e43-490e-93a2-86e485caf731.png)
 
@@ -132,7 +134,7 @@ In addition to raw timestamps, embedded chapter markers that Plex has analyzed c
 
 </details>
 
-## Shortcuts
+## Editing Shortcuts
 
 When editing/adding a marker timestamp, the following keyboard shortcuts are available:
 
@@ -150,16 +152,111 @@ Key|Description|`Shift+Key`|`Alt+Key`|`Alt+Shift+Key`
 
 `+`/`-` are the "big" modifiers, and `Shift` makes them bigger. Similarly, `]`/`[` are "small" modifiers, and `Shift` makes them smaller. `Alt` always multiplies by 5.
 
+## Navigation Shortcuts
+
+In addition to standard tab-based navigation, the following shortcuts are available when in a movie/episode/marker table:
+
+#### When a Movie/Episode Has Focus
+
+<table>
+<thead>
+<tr>
+    <th rowspan="2">Base Key</th>
+    <td colspan="6" style="text-align:center">Modifier(s)</td>
+</tr>
+<tr>
+    <td>None</td><td>Ctrl</td><td>Alt</td><td>Shift</td><td>Ctrl+Shift</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up Arrow</td>
+<td>Previous navigable item <sup>[1] [2]</sup></td>
+<td>First item <sup>[2] [3]</sup></td>
+<td>Previous visible marker table</td>
+<td>Previous item <sup>[2]</sup></td>
+<td>First focusable item</td>
+</tr>
+<tr>
+<td>Down Arrow</td>
+<td>Next navigable item <sup>[1] [2]</sup></td>
+<td>Last item <sup>[2]</sup></td>
+<td>Next visible marker table</td>
+<td>Next item <sup>[2]</sup></td>
+<td>Last focusable item</td>
+</tr>
+<tr>
+<td>Left Arrow</td>
+<td>Hide marker table</td>
+<td>Hide all marker tables</td>
+</tr>
+</tr>
+<td>Right Arrow</td>
+<td>Show marker table</td>
+<td>Show all marker tables</td>
+</tr>
+</tbody>
+</table>
+
+<sup>1. Previous/next navigable item. It could be the last row of the previous base item's marker table, a bulk action, or another movie/episode row.</sup><br>
+<sup>2. Also applies when a Show/Season is focused.</sup><br>
+<sup>3. Does not include header rows like section options, bulk actions, and 'back to seasons/results'.</sup>
+
+### When a Marker Table Has Focus
+
+<table>
+<thead>
+<tr>
+    <th rowspan="2">Base Key</th>
+    <td colspan="6" style="text-align:center">Modifier(s)</td>
+</tr>
+<tr>
+    <td>None</td><td>Ctrl</td><td>Alt</td><td>Shift</td><td>Ctrl+Shift</td><td>Ctrl+Alt+Shift</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up Arrow</td>
+<td>Previous row or base item</td>
+<td>Jump to first table row <sup>[1]</sup></td>
+<td>Jump to previous base row</td>
+<td>Jump to previous visible table</td>
+<td>Jump to first focusable item</td>
+<td>Jump to first visible table</td>
+</tr>
+<tr>
+<td>Down Arrow</td>
+<td>Next row or base item</td>
+<td>Jump to last table row <sup>[1]</sup></td>
+<td>Jump to next base row</td>
+<td>Jump to next visible table</td>
+<td>Jump to last focusable item</td>
+<td>Jump to last visible table</td>
+</tr>
+<td>Left Arrow</td>
+<td>Previous row input</td>
+<td>Jump to first row input</td>
+</tr>
+</tr>
+<td>Right Arrow</td>
+<td>Next row input</td>
+<td>Jump to Last row input</td>
+</tr>
+</tbody>
+</table>
+
+<sup>1. If a dropdown is currently focused, goes to the next/previous row, as a normal up/down changes the selected option.</sup>
+
 ### Negative Timestamps
 
 In most scenarios, negative timestamps can also be used to indicate an offset from the end of an episode. E.g. if you want to bulk add a Credits marker to a season that covers the last 30 seconds of the episode, you could enter `-0:30` for the start time and `-0` for the end time.
 
 
-## Client Settings
+## Settings Dialog
 
 There are several client-side settings that can be configured by clicking on the cog next to the main web app title:
 
-![SettingsDialog](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/0a8d60ca-35aa-4970-af2f-ff79e0db8509)
+![SettingsDialog](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/48769047-4d77-48e1-ba91-c874d9255649)
 
 ### Server Actions
 
@@ -205,7 +302,7 @@ If enabled, will remember the last library you selected so you don't have to sel
 
 ### Enable Thumbnail Previews
 
-Even if your files have preview thumbnails and [`previewThumbnails`](configuration#previewthumbnails) is enabled, you might not want to display them at all. Unchecking this will do that.
+Even if your files have preview thumbnails and [`previewThumbnails`](configuration#use-preview-thumbnails) is enabled, you might not want to display them at all. Unchecking this will do that.
 
 ### Collapse Thumbnails
 
@@ -219,7 +316,7 @@ If enabled, preview thumbnails will load automatically for the current timestamp
 
 ### Extended Marker Stats
 
-Even if [`extendedMarkerStats`](configuration#extendedmarkerstats) are enabled, you might not care about all the extra information right now. Disabling this will show simpler data in the right column of results, only showing the number of episodes in a show/season instead of full marker statistics:
+Even if [`extendedMarkerStats`](configuration#extended-marker-statistics) are enabled, you might not care about all the extra information right now. Disabling this will show simpler data in the right column of results, only showing the number of episodes in a show/season instead of full marker statistics:
 
 ![BasicDetails](https://user-images.githubusercontent.com/7410989/182749022-c391e8b8-3215-4728-b51e-cb9ab68d43fd.png)
 
@@ -232,6 +329,10 @@ Currently, this setting affects bulk actions (add, shift, delete) as well as add
 ### Log Level
 
 This will affect both the client and server log level. If something isn't working as expected and you want to debug an issue, or just want to get more details about what the application is doing, you can set it to `Verbose` (or if you want too much information, `TMI`). Or if you don't want log messages cluttering your console windows you can set it to `Warn` or `Error`. For most people, the default of `Info` is fine.
+
+### Server Settings
+
+Clicking "Server Settings" will display the server settings dialog, allowing you change core server configuration settings, as outlined in [Marker Editor Configuration](configuration#main-settings).
 
 ## Bulk Operations
 
@@ -483,7 +584,7 @@ That will delete all intro detection data for all episodes in your server, allow
 
 ## Marker Breakdown
 
-Another feature of the Marker Editor is a high-level breakdown of marker counts in your library. If [`extendedMarkerStats`](configuration#extendedmarkerstats) is enabled, the breakdown should appear quickly. Otherwise, the application will scan all markers in the library to create the breakdown, which may take some time depending on the size of your library. Hovering over a particular segment will tell you the marker count that it represents
+Another feature of the Marker Editor is a high-level breakdown of marker counts in your library. If [`extendedMarkerStats`](configuration#extended-marker-statistics) is enabled, the breakdown should appear quickly. Otherwise, the application will scan all markers in the library to create the breakdown, which may take some time depending on the size of your library. Hovering over a particular segment will tell you the marker count that it represents
 
 <details>
 <summary>Click to see example marker breakdown</summary>
@@ -496,7 +597,7 @@ Another feature of the Marker Editor is a high-level breakdown of marker counts 
 
 Unfortunately, there are some scenarios that will cause Plex to reset markers for an item. Reanalyzing a season, or adding a new episode to an existing season will reset the markers for that season. Similarly, analyzing a movie will wipe out customizations for that movie. This application tries to account for this by recording all user actions in a separate database, and on app boot checking those actions against all markers in the Plex Database.
 
-> **Note**: Library-level purged marker detection is only available if [`extendedMarkerStats`](configuration#extendedmarkerstats) are enabled.
+> **Note**: Library-level purged marker detection is only available if [`extendedMarkerStats`](configuration#extended-marker-statistics) are enabled.
 
 After selecting a library, there will be a 'Find Purges' button below 'Marker Breakdown'. Clicking this will initiate the search for purged markers, and launch an overlay with the results. In the ideal case this will show a message indicating that no purged markers were found, but if any were found, they will be displayed:
 
@@ -517,7 +618,7 @@ This is useful if you previously tweaked Plex-generated markers and analyzing th
 
 &nbsp;
 
-Outside of the main purge dialog, there will also be an indication of purged markers when digging into individual shows (and at the search result level if [`extendedMarkerStats`](configuration#extendedmarkerstats) are enabled), in the form of a warning triangle that will indicate the number of purged markers when hovering over it:
+Outside of the main purge dialog, there will also be an indication of purged markers when digging into individual shows (and at the search result level if [`extendedMarkerStats`](configuration#extended-marker-statistics) are enabled), in the form of a warning triangle that will indicate the number of purged markers when hovering over it:
 
 ![PurgeIcons](https://user-images.githubusercontent.com/7410989/182752811-b7988b48-9537-42e3-b342-1029ecb1986b.png)
 

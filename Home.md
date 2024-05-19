@@ -2,5 +2,5 @@ Welcome to the Marker Editor for Plex wiki! See the below sections for help with
 
 Sections:
 * [Prerequisites, downloading the project, and installing dependencies](installation)
-* [Editing the configuration file](configuration)
+* [Configuration](configuration)
 * [Using Marker Editor for Plex](usage)
