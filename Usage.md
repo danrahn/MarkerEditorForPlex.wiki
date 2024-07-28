@@ -33,10 +33,10 @@
     * [Bulk Delete](#bulk-delete)
 * [Library-wide Options](#library-wide-options)
     * [Sorting/Filtering](#sortingfiltering)
+    * [Marker Breakdown Graph](#marker-breakdown)
     * [Import/Export](#importexport)
     * [Nuke Section](#nuke-section)
-* [Marker Breakdown Graph](#marker-breakdown)
-* [Dealing with Purged Markers](#purged-markers)
+* [Dealing with Purged/Readded Markers](#purged-markers)
 * [Updating Marker Editor for Plex](#updating-marker-editor)
 
 </details>
@@ -61,17 +61,17 @@ C:\Users\Username\Documents\MarkerEditorForPlex> node app.js
 If [`autoOpen`](configuration#open-browser-on-launch) is enabled, a new browser tab should open. Otherwise, navigate to [host](configuration#listen-host):[port](configuration#listen-port) in your browser. If everything worked correctly, you should see something like the following:
 
 
-![MarkerEditorForPlexLanding](https://user-images.githubusercontent.com/7410989/182742348-70304c2e-628e-4f8f-b454-f330e28f3616.png)
+![MarkerEditorForPlexLanding](https://github.com/user-attachments/assets/3e8c9e13-dde3-471b-8e33-5a6ff8719364)
 
 If you only have a single TV Show library on your server, the library should already be selected:
 
-![SelectedLibrary](https://user-images.githubusercontent.com/7410989/182742478-fc90ac75-94d1-407d-bcaa-13c692ffb60d.png)
+![SelectedLibrary](https://github.com/user-attachments/assets/5e11bb43-253a-420c-9a80-740e3b6fc9bb)
 
 ## Finding Markers
 
 After selecting a library, you can search for a show or movie in that library. It can detect displayed titles, sort titles, and original titles (if set):
 
-![SearchResults](https://user-images.githubusercontent.com/7410989/182743325-13632760-9230-426e-ad9d-e07cb55884dd.png)
+![SearchResults](https://github.com/user-attachments/assets/0ade56f3-39d5-4151-b3c6-5b030d251816)
 
 From there, for TV libraries you can click on a show to view its individual seasons. Also note the right-hand side, which shows some overall stats about the markers of a show. This will only be visible if [`extendedMarkerStats`](configuration#extended-marker-statistics) is enabled. In the example above, we see that 153 of 156 episodes have at least one marker. In the example below (after clicking on the show), we see that it's the two specials and one episode from season 1 that don't have any markers:
 
@@ -523,6 +523,10 @@ The following options are available at the library-level, accessible via 'Sectio
 
 ![SectionOptions](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/70e58882-a3e4-4661-9465-b33c1d83f8ba)
 
+Inside the 'More...' menu are the marker breakdown chart, marker import/export, and 'delete all markers':
+
+![SectionOptionsMenu](https://github.com/user-attachments/assets/0e760dba-9fda-4e9f-a7b6-33507168e280)
+
 ### Sorting/Filtering
 
 Clicking on 'Sort/Filter' will bring up a simple menu that allows you to filter results based on the number of intro and/or credits markers an item has, and sort by title, marker count, and marker percentage (TV libraries only):
@@ -535,11 +539,21 @@ When a sort or filter is active, the button will be highlighted, with a tooltip 
 
 ![FilteredView](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/5c3ee203-216b-4ce1-b3be-012112077560)
 
+
+### Marker Breakdown
+
+Another feature of the Marker Editor is a high-level breakdown of marker counts in your library. This is located in the 'More...' menu shown above. Selecting Marker Breakdown Chart will load a pie chart breaking down marker counts, and hovering over a particular segment will tell you the marker count that it represents
+
+<details>
+<summary>Click to see example marker breakdown</summary>
+
+![MarkerBreakdown](https://user-images.githubusercontent.com/7410989/182751303-7067d20a-6fd5-4200-92d8-c0fc2248d65d.png)
+
+</details>
+
 ### Import/Export
 
-Version 2.2 introduced basic import/export functionality, allowing you to save all markers in your database to a file that can then be imported at a later date. The import/export menu can be found under the 'More...' menu item shown above:
-
-![SectionOptionsMenu](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/bc823f70-bbca-4b69-a2a7-cf7b8fbc711c)
+Version 2.2 introduced basic import/export functionality, allowing you to save all markers in your database to a file that can then be imported at a later date. The import/export menu is also in the 'More...' menu.
 
 The exported markers are tied to the movie's/episode's GUID, meaning that you could export markers from one server and import them into another server, as long as both servers/libraries used the same agent. 
 
@@ -583,24 +597,13 @@ DELETE FROM blobs WHERE blob_type=5;
 
 That will delete all intro detection data for all episodes in your server, allowing (and forcing) intro detection to run again when an episode is reanalyzed.
 
-## Marker Breakdown
+## Purged/Re-Added Markers
 
-Another feature of the Marker Editor is a high-level breakdown of marker counts in your library. If [`extendedMarkerStats`](configuration#extended-marker-statistics) is enabled, the breakdown should appear quickly. Otherwise, the application will scan all markers in the library to create the breakdown, which may take some time depending on the size of your library. Hovering over a particular segment will tell you the marker count that it represents
-
-<details>
-<summary>Click to see example marker breakdown</summary>
-
-![MarkerBreakdown](https://user-images.githubusercontent.com/7410989/182751303-7067d20a-6fd5-4200-92d8-c0fc2248d65d.png)
-
-</details>
-
-## Purged Markers
-
-Unfortunately, there are some scenarios that will cause Plex to reset markers for an item. Reanalyzing a season, or adding a new episode to an existing season will reset the markers for that season. Similarly, analyzing a movie will wipe out customizations for that movie. This application tries to account for this by recording all user actions in a separate database, and on app boot checking those actions against all markers in the Plex Database.
+Unfortunately, there are some scenarios that will cause Plex to reset markers for an item (remove added markers, reset edited markers, and re-add deleted markers). Reanalyzing a season, or adding a new episode to an existing season will reset the markers for that season. Similarly, analyzing a movie will wipe out customizations for that movie. This application tries to account for this by recording all user actions in a separate database, and on app boot checking those actions against all markers in the Plex Database.
 
 > **Note**: Library-level purged marker detection is only available if [`extendedMarkerStats`](configuration#extended-marker-statistics) are enabled.
 
-After selecting a library, there will be a 'Find Purges' button below 'Marker Breakdown'. Clicking this will initiate the search for purged markers, and launch an overlay with the results. In the ideal case this will show a message indicating that no purged markers were found, but if any were found, they will be displayed:
+After selecting a library, if [`extendedMarkerStats`](configuration#extended-marker-statistics) are enabled the application has detected that purged markers exist, there will be a 'Purged Markers Found' indicator in the top Section Options header. Clicking this will launch an overlay with all reset markers that have been found:
 
 ![PurgeOverlay](https://user-images.githubusercontent.com/7410989/220214600-30951570-8a8f-4228-bdff-7f03cba85586.png)
 
