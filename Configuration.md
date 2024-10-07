@@ -52,6 +52,11 @@ Plex database path (default: auto, -1 to skip):
 Editor host (default: localhost): 192.168.1.2
 Editor port (default: 3232):
 Server log level (see wiki for available values) (default: Info): DarkVerbose
+Do you want to require a username/password to access this application [y/n]? (default: n): y
+Session timeout (default: 86400): 
+Username: MyCoolUsername
+Password: **********
+Confirm password: **********
 Do you want the app to open in the browser automatically [y/n]? (default: y): n
 Do you want to display extended marker statistics [y/n]? (default: y):
 Do you want to view preview thumbnails when editing markers [y/n]? (default: y):
@@ -118,6 +123,12 @@ If you don't go through the first-run steps, or want to tweak your configuration
 
 ---
 
+### Authentication
+
+`authentication` in config.json. A dictionary of authentication related settings, as outlined [below](#authentication-settings).
+
+If enabled, note that config.json is not used to store the username/password, so adding those fields to config.json will have no effect. Your username and (hashed) password are stored in auth.db, which lives in this application's Backup directory.
+
 ### Features
 
 `features` in config.json. A dictionary of toggleable settings, as outlined [below](#feature-settings).
@@ -129,6 +140,16 @@ If you don't go through the first-run steps, or want to tweak your configuration
 `pathMappings` in config.json. An array of `"from"`/`"to"` mappings that will be used if [`preciseThumbnails`](configuration#use-ffmpeg-thumbnails) are enabled. This is useful if you're running Marker Editor on a different machine than your Plex Server, file paths aren't the same between them, and you still want to use FFMpeg-based thumbnails.
 
 See an example scenario [below](#custom-path-mappings).
+
+## Authentication Settings
+
+### Enabled
+
+`enabled` in config.json. If `true`, require a username and password to access the application. If not provided, defaults to `false`.
+
+### sessionTimeout
+
+`sessionTimeout` in config.json. The number of seconds of inactivity before an authenticated session is destroyed. Must be at least 300 seconds (5 minutes). If not provided, defaults to one day (`86400`).
 
 ## Feature Settings
 

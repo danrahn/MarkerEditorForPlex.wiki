@@ -36,7 +36,7 @@
     * [Marker Breakdown Graph](#marker-breakdown)
     * [Import/Export](#importexport)
     * [Nuke Section](#nuke-section)
-* [Dealing with Purged/Readded Markers](#purged-markers)
+* [Dealing with Purged/Readded Markers](#purgedre-added-markers)
 * [Updating Marker Editor for Plex](#updating-marker-editor)
 
 </details>
@@ -102,7 +102,7 @@ In this case, I want to create a marker to skip the "previously on XYZ" segment 
 
 ![AddMarkerConfirm](https://user-images.githubusercontent.com/7410989/220212285-8842d5e0-1437-4fc4-a817-1c189e63fb4c.png)
 
-In addition to the timestamps, on the left is a dropdown for the type of marker, intro or credits. If 'credits' is selected and the end of the marker is the end of the file (Ctrl+Shift+E to auto-populate it, or enter `-0`), the marker will be considered 'final', meaning Plex will use it to calculate watch status (if enabled), as well as end-of-playback behavior (e.g. send you to the PostPlay screen once it's hit). Once I click the green checkbox to confirm the addition, it gets added to the table, and as mentioned above, hovering over the 'Date Added' will give you specifics about when the marker was modified:
+In addition to the timestamps, on the left is a dropdown for the type of marker. If 'credits' is selected and the end of the marker is the end of the file (Ctrl+Shift+E to auto-populate it, or enter `-0`), the marker will be considered 'final', meaning Plex will use it to calculate watch status (if enabled), as well as end-of-playback behavior (e.g. send you to the PostPlay screen once it's hit). Once I click the green checkbox to confirm the addition, it gets added to the table, and as mentioned above, hovering over the 'Date Added' will give you specifics about when the marker was modified:
 
 ![AddMarkerAdded](https://user-images.githubusercontent.com/7410989/220212741-d2851ac3-3e43-490e-93a2-86e485caf731.png)
 
@@ -149,6 +149,7 @@ Key|Description|`Shift+Key`|`Alt+Key`|`Alt+Shift+Key`
 `\`|Round to nearest second|Round to nearest 0.1|Round to nearest 5|Round to nearest 0.5
 `i`|Change marker type to Intro|-|-|-
 `c`|Change marker type to Credits|-|-|-
+`a`|Change marker type to Ad|-|-|-
 `t`|Show/hide thumbnails|-|-|-
 
 `+`/`-` are the "big" modifiers, and `Shift` makes them bigger. Similarly, `]`/`[` are "small" modifiers, and `Shift` makes them smaller. `Alt` always multiplies by 5.
@@ -507,7 +508,7 @@ Checking one marker in the episode will mark all linked rows that are unchecked 
 
 ![BulkDelete](https://user-images.githubusercontent.com/7410989/187049166-cae46397-231d-44f0-aa9b-54c0c375b06e.png)
 
-As the name implies, the Bulk Delete action allows you to delete all markers for a given show/season. Selecting Customize will allow you to ignore specific markers. Checked/red markers will be deleted. You can also quickly filter to just intro or credits markers.
+As the name implies, the Bulk Delete action allows you to delete all markers for a given show/season. Selecting Customize will allow you to ignore specific markers. Checked/red markers will be deleted. You can also quickly filter to a specific marker type.
 
 <details>
 <summary>(Expand to view bulk delete customization example)</summary>
@@ -529,7 +530,7 @@ Inside the 'More...' menu are the marker breakdown chart, marker import/export, 
 
 ### Sorting/Filtering
 
-Clicking on 'Sort/Filter' will bring up a simple menu that allows you to filter results based on the number of intro and/or credits markers an item has, and sort by title, marker count, and marker percentage (TV libraries only):
+Clicking on 'Sort/Filter' will bring up a simple menu that allows you to filter results based on the number of markers an item has, and sort by title, marker count, and marker percentage (TV libraries only):
 
 ![SortFilterMenu](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/70c0ece7-9cc3-4230-928c-e35279538f32)
 
@@ -587,7 +588,7 @@ If you want to delete all markers from a section, custom or otherwise, you can s
 
 ![Nuke](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/9fe23017-ba8d-408f-bf9d-eb35a724ccb2)
 
-Because of its destructive nature, you must type `DELETE` into the text field before confirming the action. A dropdown is also provided, allowing you to delete intro markers, credits markers, or both.
+Because of its destructive nature, you must type `DELETE` into the text field before confirming the action. A dropdown is also provided, allowing you to delete all markers, or just a specific marker type.
 
 One thing to note, however, is that this _won't_ get rid of Plex's intro detection data that is stored in the blobs database and as `extra_data` in the `media_parts` table of the main database. So for now, if you're hoping to delete all markers and start intro analysis from scratch, you'll have to do that yourself by running some variation of the following on your blobs database:
 
