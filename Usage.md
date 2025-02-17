@@ -1,4 +1,4 @@
-# Using Marker Editor for Plex
+# Using Marker Editor
 
 > ⚠️ It's recommended to always back up your database before making any manual edits. Additionally, while this application does work when PMS is running on some platforms, it's strongly recommended to shut down PMS before performing any actions, both to help prevent any potential corruption, and because many aspects of this application don't expect Plex to add media/modify markers while the application is running.
 
@@ -37,7 +37,7 @@
     * [Import/Export](#importexport)
     * [Nuke Section](#nuke-section)
 * [Dealing with Purged/Readded Markers](#purgedre-added-markers)
-* [Updating Marker Editor for Plex](#updating-marker-editor)
+* [Updating Marker Editor](#updating-marker-editor)
 
 </details>
 

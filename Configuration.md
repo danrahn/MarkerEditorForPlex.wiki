@@ -7,7 +7,7 @@ The first time you use Marker Editor, the application should automatically launc
 <details>
 <summary>First run configuration dialog</summary>
 
-![Client-side server configuration](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/2c63e7e1-ba03-4790-85d4-31db24349691)
+![Client-side server configuration](https://github.com/user-attachments/assets/97fb2e5e-61e2-4d80-8c5e-c38f162d085f)
 
 </details>
 
@@ -117,17 +117,27 @@ If you don't go through the first-run steps, or want to tweak your configuration
 
 ---
 
+### Base URL
+
+`baseUrl` in config.json. This is useful for reverse proxies that e.g. forward `http://host:80/markerEdit` to `http://host:3232`. In that example, `baseUrl` should be `/markerEdit/`. Default is `/`.
+
+---
+
 ### Log Level
 
 `logLevel` in config.json. Determines the level of logging to the console, both server- and client-side. Valid values are `TMI`, `Verbose`, `Info`, `Warn`, and `Error`, with a default of `Info` (i.e. show only `Info` and higher messages). Output is color-coded for consoles that support it, so `Dark` can be prefixed to any log level option to force a dark themed color scheme if it can't be detected automatically (e.g. `DarkVerbose`).
 
 ---
 
+### HTTPS
+
+`ssl` in config.json. A dictionary of SSL/HTTPS related settings, as outlined [below](#https-settings).
+
 ### Authentication
 
 `authentication` in config.json. A dictionary of authentication related settings, as outlined [below](#authentication-settings).
 
-If enabled, note that config.json is not used to store the username/password, so adding those fields to config.json will have no effect. Your username and (hashed) password are stored in auth.db, which lives in this application's Backup directory.
+> Note: If enabled, config.json is not used to store the username/password, so adding those fields to config.json will have no effect. Your username and (hashed) password are stored in auth.db, which lives in this application's Backup directory.
 
 ### Features
 
@@ -140,6 +150,44 @@ If enabled, note that config.json is not used to store the username/password, so
 `pathMappings` in config.json. An array of `"from"`/`"to"` mappings that will be used if [`preciseThumbnails`](configuration#use-ffmpeg-thumbnails) are enabled. This is useful if you're running Marker Editor on a different machine than your Plex Server, file paths aren't the same between them, and you still want to use FFMpeg-based thumbnails.
 
 See an example scenario [below](#custom-path-mappings).
+
+## HTTPS Settings
+
+### Enabled
+
+`enabled` in config.json. If `true`, will attempt to start an HTTPS server based on the values below. Defaults to `false`.
+
+### Force HTTPS
+
+`sslOnly` in config.json. If `true`, will only start an HTTPS server, forcing secure connections. Defaults to `false`.
+
+### HTTPS Host
+
+`sslHost` in config.json. The hostname to listen on for HTTPS connections. Defaults to `0.0.0.0`.
+
+### HTTPS Port
+
+`sslPort` in config.json. The port the listen on for HTTPS connections. Defaults to `3233`.
+
+### Certificate Type
+
+`certType` in config.json. Must be either `"pfx"` for PFX certificates, or `"pem"` for PEM-based certificates. Defaults to `"pfx"`.
+
+### PFX Path
+
+`pfxPath` in config.json. The full path to a PKCS#12 certificate file. Only used if `certType` is `"pfx"`.
+
+### PFX Passphrase
+
+`pfxPassphrase` in config.json. The password for the PFX certificate file. Only used if `certType` is `"pfx"`.
+
+### PEM Certificate
+
+`pemCert` in config.json. The full path to a PEM-formatted certificate file. Only used if `certType` is `"pem"`.
+
+### PEM Key
+
+`pemKey` in config.json. The full path to a PEM-formatted private key file. Only used if `certType` is `"pem"`.
 
 ## Authentication Settings
 
@@ -192,7 +240,23 @@ The editor's settings are saved to `config.json` alongside the main program. Whi
     "database" : "/optional/path/to/com.plexapp.plugins.library.db",
     "host" : "localhost",
     "port" : 3232,
+    "baseUrl" : "/",
     "logLevel" : "DarkInfo",
+    "ssl" : {
+        "enabled" : false,
+        "sslOnly" : false,
+        "sslHost" : "0.0.0.0",
+        "sslPort" : 3233,
+        "certType" : "pfx",
+        "pfxPath" : "",
+        "pfxPassphrase" : "",
+        "pemCert" : "",
+        "pemKey" : ""
+    },
+    "authentication" : {
+        "enabled" : false,
+        "sessionTimeout" : 86400
+    },
     "features" : {
         "autoOpen" : true,
         "extendedMarkerStats" : true,
