@@ -157,7 +157,7 @@ Sub-Expression|Meaning|Description
 However, only one marker/chapter reference is allowed per expression, and references cannot be subtracted. That essentially limits the expression syntax to the following form:
 
 <pre>
-=M@Ref &pm; Time
+=M@Ref ± Time
 </pre>
 
 
