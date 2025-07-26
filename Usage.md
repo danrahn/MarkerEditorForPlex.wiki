@@ -17,10 +17,9 @@
     * [Adding Markers](#adding-a-marker)
     * [Editing Markers](#editing-a-marker)
     * [Deleting Markers](#deleting-a-marker)
-    * [Chapter-Based Markers](#chapter-based-markers)
+    * [Entering Timestamps](#entering-timestamps)
     * [Editing Shortcuts](#editing-shortcuts)
     * [Navigation Shortcuts](#navigation-shortcuts)
-    * [Negative Timestamps](#negative-timestamps)
 * [Settings Dialog](#settings-dialog)
     * [Server Actions](#server-actions)
     * [Client Settings](#dark-mode)
@@ -98,7 +97,7 @@ If [`previewThumbnails`](configuration#use-preview-thumbnails) are enabled and t
 > **Note**: If [`preciseThumbnails`](configuration#use-ffmpeg-for-thumbnails) are not enabled, thumbnails will not be exact. Plex defaults to thumbnail previews every 2 seconds, so the thumbnail image at 2.001 will be the same as the one at 3.999. Additionally, if Plex's advanced [`GenerateBIFKeyframesOnly`](https://support.plex.tv/articles/201105343-advanced-hidden-server-settings/) setting is enabled (which it is by default), thumbnails may be even more sparse if the video has a longer keyframe interval.
 
 When setting the timestamps, two syntaxes are supported, plain milliseconds, and hh:mm:ss.000. A marker at exactly one hour could be either `3600000` or `1:00:00`, 2 minutes could be `120000` or `2:00`, and 4.5 seconds could be `4500`, `0:04.500`, or just `4.5`.
-In this case, I want to create a marker to skip the "previously on XYZ" segment at the beginning of the video, which starts at 0, and ends at around 35 seconds:
+As an example, say I want to create a marker to skip the "previously on" segment at the beginning of the video, which starts at 0 and ends at around 30 seconds. To do that, I can enter the following [timestamps](#entering-timestamps):
 
 ![AddMarkerConfirm](https://user-images.githubusercontent.com/7410989/220212285-8842d5e0-1437-4fc4-a817-1c189e63fb4c.png)
 
@@ -124,7 +123,13 @@ As you would expect, clicking 'Delete' will delete the given marker, after confi
 
 After which it will be removed from the table.
 
-## Chapter-based Markers
+## Entering Timestamps
+
+There are several ways to enter timestamps. The two simplest are using plain milliseconds and hh:mm:ss.000 syntax. A marker at exactly one hour could be either `3600000` or `1:00:00`, 2 minutes could be `120000` or `2:00`, and 4.5 seconds could be `4500`, `0:04.500`, or just `4.5`. Additionally, negative timestamps can be used to indicate an offset from the end of a video, so if I wanted to create a credits marker that covers the last 30 seconds of the episode, I can set `-0:30` as the start time and `-0` as the end time.
+
+In addition to the plain millisecond/hms formats, there are two other ways to potentially add new timestamps:
+
+### Chapter-based Markers
 
 In addition to raw timestamps, embedded chapter markers that Plex has analyzed can be used to add and edit markers as well. After clicking 'Add Marker' or 'Edit', there will be a 'Chapters' option. If no chapter data is available it will be greyed out, but otherwise clicking it will switch to chapter-based editing. Shift+Click add/edit to immediately start in chapter mode if available.
 
@@ -134,6 +139,46 @@ In addition to raw timestamps, embedded chapter markers that Plex has analyzed c
 ![MarkerEditChapters](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/c0c8b663-36e5-4d48-8af7-2f14d7aa4843)
 
 </details>
+
+### Expression Syntax
+
+Beyond exact chapter timestamps and plain ms/hms syntax, more advanced expressions are also available, allowing you to reference other chapters or markers. Expressions start with a `=`, and can include:
+
+Sub-Expression|Meaning|Description
+---|---|---
+`M@`|Marker type|Indicates the type of marker to add. Must directly follow the `=`, and is only allowed for start timestamps. `M` can be `I` for intros, `C` for credits, or `A` for ads. Case-sensitive.
+`MN[L]`|Marker reference|Reference an existing marker of type `M` (`M` for any marker type, or `I`/`C`/`A`), at index `N`, and location `L` (`S` for start, `E` for end). `N` can be negative to count from the end, so `M-1` is the last marker. If `L` is omitted, it defaults to `E` for start markers and `S` for end markers, to help avoid overlap.
+`ChN[L]`|Chapter reference|Like marker references, references a chapter at index `N`, at location `L`. If `L` is omitted, defaults to `S` for start timestamps and `E` for end timestamps.
+`Ch(Name)`|Chapter name reference|Reference a chapter by name. The name must be enclosed in parentheses and is case-insensitive. Wildcards (`*` for 0 or more characters, and `?` for exactly one character) are supported. E.g. `Ch(End)` will only match a chapter named "End", but `Ch(End*)` would match both "End" and "Ending."
+`Ch(/regex/[i])`|Chapter regex reference|Like the above, references a chapter by name, but using a regular expression. By default the expression is case-sensitive, but can be made case-insensitive with the `i` flag (`Ch(/end/i)` will match both "end" and "End").
+`ms`|Milliseconds|Add/subtract plain milliseconds.
+`hh:mm:ss.000`|HMS timestamp|Add subtract a timestamp.
+
+However, only one marker/chapter reference is allowed per expression, and references cannot be subtracted. That essentially limits the expression syntax to the following form:
+
+<pre>
+=M@Ref &pm; Time
+</pre>
+
+
+<details>
+<summary>Click for example expressions</summary>
+
+Expression|Description
+---|---
+`=I1S`|Start of the first intro marker.
+`=M-1`|The last marker, with an inferred start/end.
+`=Ch1E`|End of the first chapter.
+`=Ch(Chapter 1)S`|Start of the chapter named "Chapter 1".
+`=Ch(op*)`|A chapter that starts with "op" (case-insensitive).
+`=Ch(/^op/i)`|A chapter that starts with 'op' (case-insensitive).
+`=Ch(/Preview/)S`|The start of a chapter that contains 'Preview' (case-sensitive).
+`=C@Ch-1S + 1:00`|Create a credits marker 1 minute after the start of the last chapter.
+`=1:00`|1 minute.
+`=60000`|1 minute.
+
+</details>
+
 
 ## Editing Shortcuts
 

@@ -230,6 +230,15 @@ See an example scenario [below](#custom-path-mappings).
 
 ---
 
+# Write Extra Data
+
+`writeExtraData` in config.json. If enabled, the application will write additional data to the media part's `extra_data` field,
+which isn't necessary for Plex to pick them up, but does result in a more consistent database. However, it does mean there's
+another point of failure. If `extra_data`'s schema changes, writing data in the now-old format could result in database
+corruption.
+
+---
+
 ## Config.json
 
 The editor's settings are saved to `config.json` alongside the main program. While these settings can be configured in the browser or via [`--cli-setsup`](#cli-fallback), `config.json` can also be edited directly. An example configuration can be found in [`config.example.json`](https://github.com/danrahn/MarkerEditorForPlex/blob/main/config.example.json). All fields have default values as outlined below, so a minimal `config.json` could simple be the empty `{}`:
