@@ -1,29 +1,79 @@
-# Prerequisites and Downloading the Project
+# Installing Marker Editor
+
+> ⚠️ Marker Editor writes directly to Plex's database. Back up your database before making any changes.
+
+There are three ways to run Marker Editor:
+
+* [Pre-built packages](#pre-built-packages) for Windows, macOS, and Linux (recommended).
+* [Docker](docker).
+* [From source](#from-source), with Node.js.
 
 ## Pre-built Packages
 
-Pre-built packages are available for some common platforms. If a package is available for your system, you can download the MarkerEditor.vX.X.X-{platform}-{architecture} that matches your system from the latest [release](https://github.com/danrahn/MarkerEditorForPlex/releases) and extract the contents to a new folder. If you have been using a previous release, it's recommended to first remove the `node_modules` folder, and you can overwrite any existing files, as your configuration and backup database won't be affected.
+Download the package that matches your system from the latest [release](https://github.com/danrahn/MarkerEditorForPlex/releases), and extract it to a new folder:
 
-> **NOTE**: Only the Windows x64 package has been heavily vetted. Other platforms only have minimal validation.
+Platform|x64 (Intel/AMD)|ARM64
+---|---|---
+Windows|`MarkerEditor.vX.Y.Z-win32-x64.zip`|`MarkerEditor.vX.Y.Z-win32-arm64.zip`
+macOS|`MarkerEditor.vX.Y.Z-darwin-x64.tar.gz`|`MarkerEditor.vX.Y.Z-darwin-arm64.tar.gz` (Apple silicon)
+Linux|`MarkerEditor.vX.Y.Z-linux-x64.tar.gz`|`MarkerEditor.vX.Y.Z-linux-arm64.tar.gz`
 
-### Docker
+If you're upgrading from a previous release, first delete the `node_modules` folder, then extract the new release over the old one. Your configuration and backup database won't be affected. See [Updating Marker Editor](usage#updating-marker-editor).
+
+Each package contains the `MarkerEditor` program, a `node_modules` folder with the native SQLite module it needs, and a README. Keep them together.
+
+### Windows
+
+Run `MarkerEditor.exe`.
+
+### macOS
+
+`MarkerEditor` is signed and notarized by Apple, so you can run it directly from Terminal:
+
+```
+~ $ cd /path/to/MarkerEditorForPlex
+MarkerEditorForPlex $ ./MarkerEditor
+```
+
+The first launch needs an internet connection, so macOS can verify the notarization.
+
+If macOS refuses to open it anyway (or Terminal prints `Killed: 9`), run `./start.command` instead. It removes the download quarantine, makes sure the program is signed, and then starts Marker Editor. If macOS still refuses, open System Settings > Privacy & Security and click "Open Anyway".
+
+### Linux
+
+Run `MarkerEditor` by double-clicking it, or from a terminal:
+
+```
+~ $ cd /path/to/MarkerEditorForPlex
+MarkerEditorForPlex $ ./MarkerEditor
+```
+
+`start.sh` does the same thing, and can be used if your file manager doesn't run programs when double-clicked. If either fails with "Permission denied", your archive tool didn't keep their permissions. Mark them as executable first:
+
+```
+MarkerEditorForPlex $ chmod +x ./MarkerEditor ./start.sh
+```
+
+## Docker
 
 ```bash
-docker run -p 3233:3232 \
+docker run -p 3232:3232 \
            -v /path/to/config:/Data \
            -v /path/to/PlexData:/PlexDataDirectory \
            -it danrahn/intro-editor-for-plex:latest
 ```
 
-See [configuring Docker](configuration#docker) for more details.
+See [Docker](docker) for what each option means, a Docker Compose example, and how to enable FFmpeg thumbnails.
 
 ## From Source
 
-If a pre-built package is not available for your system, or want to build the code yourself, you can follow the steps below.
+If a pre-built package isn't available for your system, or you want to run the code yourself, you can run Marker Editor with Node.js.
 
 ### Prerequisites
 
-For this application to run, you need to install [Node.js](https://nodejs.org/en/download/). Either the LTS or Current version will work, though LTS is likely to be more stable. Note that this project does have dependencies on native modules (sqlite3), so if during the installation you are prompted to install tools for native modules, you should choose to do so. If you don't have all the prerequisites already installed (e.g. Visual Studio build tools on Windows), the installation process will take some time.
+Install [Node.js](https://nodejs.org/en/download/) **24** or newer. Older versions won't work.
+
+Marker Editor uses a native SQLite module (`better-sqlite3`). Prebuilt binaries are downloaded for most systems, but if one isn't available for yours, `npm install` will build it, which needs build tools (e.g. Visual Studio Build Tools on Windows, or `python3`, `make`, and a C++ compiler on Linux and macOS).
 
 ### Download the Project
 
@@ -31,77 +81,23 @@ There are two ways to download this project, via `git` (recommended), or a direc
 
 #### Git
 
-There are multiple ways to use `git` to clone a GitHub project, outlined in GitHub's [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) documentation. Any approach should work, just make a note of where the project is saved on your computer.
+```
+git clone https://github.com/danrahn/MarkerEditorForPlex.git
+```
+
+See GitHub's [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) documentation for other ways to clone the project.
 
 #### Direct Download
 
-If you don't want to set up `git`, you can download the latest version of the code directly [here](https://github.com/danrahn/MarkerEditorForPlex/archive/refs/heads/main.zip), or navigate to Code > Download ZIP from the project home page:
-
-![image](https://user-images.githubusercontent.com/7410989/182078898-1f140391-5c29-483b-9502-82860060d2b0.png)
-
-
-You can also download the zipped source from a specific release on the [releases page](https://github.com/danrahn/MarkerEditorForPlex/releases).
-
-After downloaded, simply extract it to the location of your choice.
+If you don't want to set up `git`, download the [latest code](https://github.com/danrahn/MarkerEditorForPlex/archive/refs/heads/main.zip) (Code > Download ZIP on the project's home page), or the source code of a specific release from the [releases page](https://github.com/danrahn/MarkerEditorForPlex/releases), and extract it to the location of your choice.
 
 ### Install Node Packages
 
-Before running Marker Editor, additional dependencies must be installed, outlined in [package.json](https://github.com/danrahn/MarkerEditorForPlex/blob/main/package.json). To install these, open a terminal/command prompt window, navigate to the MarkerEditorForPlex folder, and run `npm install`.
-
-<details>
-<summary>Click to see Windows commands</summary>
+Open a terminal or command prompt, go to the project folder, and install the dependencies listed in [package.json](https://github.com/danrahn/MarkerEditorForPlex/blob/main/package.json):
 
 ```
-C:\Users\Username>cd Documents\Programming
-
-C:\Users\Username\Documents\Programming>git clone https://github.com/danrahn/MarkerEditorForPlex.git
-Cloning into 'MarkerEditorForPlex'...
-remote: Enumerating objects: 1220, done.
-remote: Counting objects: 100% (389/389), done.
-remote: Compressing objects: 100% (243/243), done.
-remote: Total 1220 (delta 249), reused 272 (delta 146), pack-reused 831
-Receiving objects: 100% (1220/1220), 496.45 KiB | 11.03 MiB/s, done.
-Resolving deltas: 100% (808/808), done.
-
-C:\Users\Username\Documents\Programming>cd MarkerEditorForPlex
-
-C:\Users\Username\Documents\Programming\MarkerEditorForPlex>npm install
-
-added 110 packages, and audited 111 packages in 2s
-
-7 packages are looking for funding
-  run `npm fund` for details
-
-found 0 vulnerabilities
+cd MarkerEditorForPlex
+npm install
 ```
 
-</details>
-
-Commands are identical on Linux (and macOS), but a forward slash is used to navigate directories:
-<details>
-<summary>Click to see Linux commands</summary>
-
-```
-username@DESKTOP:~$ cd Documents/Programming
-username@DESKTOP:~/Documents/Programming$ git clone https://github.com/danrahn/MarkerEditorForPlex.git
-Cloning into 'MarkerEditorForPlex'...
-remote: Enumerating objects: 1220, done.
-remote: Counting objects: 100% (389/389), done.
-remote: Compressing objects: 100% (243/243), done.
-remote: Total 1220 (delta 249), reused 272 (delta 146), pack-reused 831
-Receiving objects: 100% (1220/1220), 496.45 KiB | 12.11 MiB/s, done.
-Resolving deltas: 100% (808/808), done.
-
-username@DESKTOP:~/Documents/Programming$ cd MarkerEditorForPlex/
-
-username@DESKTOP:~/Documents/Programming/MarkerEditorForPlex$ npm install
-
-added 110 packages, and audited 111 packages in 5s
-
-7 packages are looking for funding
-  run `npm fund` for details
-
-found 0 vulnerabilities
-
-```
-</details>
+Then start Marker Editor with `node app.js`. See [Launching the Web App](usage#launching-the-web-app).

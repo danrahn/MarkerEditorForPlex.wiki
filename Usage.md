@@ -1,6 +1,10 @@
 # Using Marker Editor
 
-> ⚠️ It's recommended to always back up your database before making any manual edits. Additionally, while this application does work when PMS is running on some platforms, it's strongly recommended to shut down PMS before performing any actions, both to help prevent any potential corruption, and because many aspects of this application don't expect Plex to add media/modify markers while the application is running.
+> ⚠️ It's recommended to always back up your database before making any manual edits. Additionally, while this application does work when PMS is running on some platforms, it's strongly recommended to shut down PMS before making changes, to help prevent any potential corruption. If you want to keep Plex running while you work, use [Detached Mode](detached-mode), which queues your changes and applies them all at once after you shut down PMS.
+>
+> Marker Editor does keep up with changes Plex makes while it's running, like new libraries, new or moved items, and markers Plex adds or removes, without needing a restart.
+
+> Much of this page is also available in the app itself: click the help (?) icon in the top-right corner, next to the dark mode toggle.
 
 > Some images may be slightly out of date as the UI gets updated over time. Any fundamental changes should be reflected below, however.
 
@@ -16,16 +20,20 @@
     * [Finding Markers](#finding-markers)
     * [Adding Markers](#adding-a-marker)
     * [Editing Markers](#editing-a-marker)
+    * [Overlapping Markers](#overlapping-markers)
     * [Deleting Markers](#deleting-a-marker)
     * [Entering Timestamps](#entering-timestamps)
+        * [Chapter-based Markers](#chapter-based-markers)
+        * [Expression Syntax](expression-syntax)
     * [Editing Shortcuts](#editing-shortcuts)
     * [Navigation Shortcuts](#navigation-shortcuts)
 * [Settings Dialog](#settings-dialog)
     * [Server Actions](#server-actions)
+    * [Detached Mode](#detached-mode)
     * [Client Settings](#dark-mode)
     * [Server Settings](#server-settings)
 * [Bulk Operations](#bulk-operations)
-    * [Common Actions](#common-features)
+    * [Common Features](#common-features)
     * [Bulk Add](#bulk-add)
     * [Bulk Add (From Chapters)](#bulk-add-from-chapters)
     * [Bulk Shift](#bulk-shift)
@@ -35,7 +43,8 @@
     * [Marker Breakdown Graph](#marker-breakdown)
     * [Import/Export](#importexport)
     * [Nuke Section](#nuke-section)
-* [Dealing with Purged/Readded Markers](#purgedre-added-markers)
+* [Dealing with Purged/Re-Added Markers](#purgedre-added-markers)
+    * [Resolve Strategy](#resolve-strategy)
 * [Updating Marker Editor](#updating-marker-editor)
 
 </details>
@@ -43,18 +52,22 @@
 
 ## Launching the Web App
 
-After following the [installation](installation) instructions (and optionally setting up your [config file](configuration)), you can launch the editor. If you downloaded and extracted a package from the [releases page](https://github.com/danrahn/MarkerEditorForPlex/releases) simply run that executable. On some systems, you may need to first open a terminal window, `cd` to the directory with `MarkerEditorForPlex`, and then run the binary:
+After following the [installation](installation) instructions (and optionally setting up your [config file](configuration)), you can launch the editor. If you downloaded and extracted a package from the [releases page](https://github.com/danrahn/MarkerEditorForPlex/releases), run `MarkerEditor` (`MarkerEditor.exe` on Windows). On some systems, you may need to first open a terminal window, `cd` to the directory with `MarkerEditorForPlex`, and then run the binary:
 
 ```
 ~ $ cd /path/to/MarkerEditorForPlex
 MarkerEditorForPlex $ ./MarkerEditor
 ```
 
-If you are running from source, you can launch the editor with `node`. Open a terminal/command prompt window, navigate to the MarkerEditorForPlex folder, and run `node app.js`:
+See [Installation](installation#pre-built-packages) if macOS refuses to open it, or Linux says "Permission denied".
+
+If you are running from source (Node.js 24 or newer), you can launch the editor with `node`. Open a terminal/command prompt window, navigate to the MarkerEditorForPlex folder, and run `node app.js`:
 
 ```
 C:\Users\Username\Documents\MarkerEditorForPlex> node app.js
 ```
+
+If Marker Editor can't find your Plex database or data directory, it opens in a settings-only mode that explains what's wrong, so you can fix the path in the browser.
 
 
 If [`autoOpen`](configuration#open-browser-on-launch) is enabled, a new browser tab should open. Otherwise, navigate to [host](configuration#listen-host):[port](configuration#listen-port) in your browser. If everything worked correctly, you should see something like the following:
@@ -96,7 +109,8 @@ If [`previewThumbnails`](configuration#use-preview-thumbnails) are enabled and t
 
 > **Note**: If [`preciseThumbnails`](configuration#use-ffmpeg-for-thumbnails) are not enabled, thumbnails will not be exact. Plex defaults to thumbnail previews every 2 seconds, so the thumbnail image at 2.001 will be the same as the one at 3.999. Additionally, if Plex's advanced [`GenerateBIFKeyframesOnly`](https://support.plex.tv/articles/201105343-advanced-hidden-server-settings/) setting is enabled (which it is by default), thumbnails may be even more sparse if the video has a longer keyframe interval.
 
-When setting the timestamps, two syntaxes are supported, plain milliseconds, and hh:mm:ss.000. A marker at exactly one hour could be either `3600000` or `1:00:00`, 2 minutes could be `120000` or `2:00`, and 4.5 seconds could be `4500`, `0:04.500`, or just `4.5`.
+Timestamps can be entered as plain milliseconds or hh:mm:ss.000, along with several other formats outlined in [Entering Timestamps](#entering-timestamps).
+
 As an example, say I want to create a marker to skip the "previously on" segment at the beginning of the video, which starts at 0 and ends at around 30 seconds. To do that, I can enter the following [timestamps](#entering-timestamps):
 
 ![AddMarkerConfirm](https://user-images.githubusercontent.com/7410989/220212285-8842d5e0-1437-4fc4-a817-1c189e63fb4c.png)
@@ -115,6 +129,14 @@ Just like adding a marker, click the green 'Confirm Edit' check icon to commit t
 
 ![EditMarkerEdited](https://user-images.githubusercontent.com/7410989/220212893-b3d5d440-5bca-49be-aaed-82ae6ea0debb.png)
 
+## Overlapping Markers
+
+If a marker you add or edit overlaps one or more existing markers (including markers that start exactly where another one ends), a Marker Overlap dialog lists the conflicting markers and gives you three choices:
+
+* **Merge**: Combine the markers into a single marker that covers all of them.
+* **Overwrite**: Keep your marker, and delete the markers it overlaps.
+* **Go Back**: Return to your add/edit without saving it, so you can adjust the timestamps.
+
 ## Deleting a Marker
 
 As you would expect, clicking 'Delete' will delete the given marker, after confirming that you want to do so:
@@ -125,9 +147,11 @@ After which it will be removed from the table.
 
 ## Entering Timestamps
 
-There are several ways to enter timestamps. The two simplest are using plain milliseconds and hh:mm:ss.000 syntax. A marker at exactly one hour could be either `3600000` or `1:00:00`, 2 minutes could be `120000` or `2:00`, and 4.5 seconds could be `4500`, `0:04.500`, or just `4.5`. Additionally, negative timestamps can be used to indicate an offset from the end of a video, so if I wanted to create a credits marker that covers the last 30 seconds of the episode, I can set `-0:30` as the start time and `-0` as the end time.
+There are several ways to enter timestamps. The two simplest are using plain milliseconds and hh:mm:ss.000 syntax. A marker at exactly one hour could be either `3600000` or `1:00:00`, 2 minutes could be `120000` or `2:00`, and 4.5 seconds could be `4500`, `0:04.500`, or just `4.5`.
 
-In addition to the plain millisecond/hms formats, there are two other ways to potentially add new timestamps:
+Negative timestamps indicate an offset from the end of the video, both for individual markers and in most bulk actions. For example, to create a credits marker that covers the last 30 seconds of an episode (or every episode in a season, with [Bulk Add](#bulk-add)), set `-0:30` as the start time and `-0` as the end time.
+
+In addition to the plain millisecond/hms formats, there are two other ways to enter timestamps:
 
 ### Chapter-based Markers
 
@@ -142,42 +166,7 @@ In addition to raw timestamps, embedded chapter markers that Plex has analyzed c
 
 ### Expression Syntax
 
-Beyond exact chapter timestamps and plain ms/hms syntax, more advanced expressions are also available, allowing you to reference other chapters or markers. Expressions start with a `=`, and can include:
-
-Sub-Expression|Meaning|Description
----|---|---
-`M@`|Marker type|Indicates the type of marker to add. Must directly follow the `=`, and is only allowed for start timestamps. `M` can be `I` for intros, `C` for credits, or `A` for ads. Case-sensitive.
-`MN[L]`|Marker reference|Reference an existing marker of type `M` (`M` for any marker type, or `I`/`C`/`A`), at index `N`, and location `L` (`S` for start, `E` for end). `N` can be negative to count from the end, so `M-1` is the last marker. If `L` is omitted, it defaults to `E` for start markers and `S` for end markers, to help avoid overlap.
-`ChN[L]`|Chapter reference|Like marker references, references a chapter at index `N`, at location `L`. If `L` is omitted, defaults to `S` for start timestamps and `E` for end timestamps.
-`Ch(Name)`|Chapter name reference|Reference a chapter by name. The name must be enclosed in parentheses and is case-insensitive. Wildcards (`*` for 0 or more characters, and `?` for exactly one character) are supported. E.g. `Ch(End)` will only match a chapter named "End", but `Ch(End*)` would match both "End" and "Ending."
-`Ch(/regex/[i])`|Chapter regex reference|Like the above, references a chapter by name, but using a regular expression. By default the expression is case-sensitive, but can be made case-insensitive with the `i` flag (`Ch(/end/i)` will match both "end" and "End").
-`ms`|Milliseconds|Add/subtract plain milliseconds.
-`hh:mm:ss.000`|HMS timestamp|Add subtract a timestamp.
-
-However, only one marker/chapter reference is allowed per expression, and references cannot be subtracted. That essentially limits the expression syntax to the following form:
-
-<pre>
-=M@Ref ± Time
-</pre>
-
-
-<details>
-<summary>Click for example expressions</summary>
-
-Expression|Description
----|---
-`=I1S`|Start of the first intro marker.
-`=M-1`|The last marker, with an inferred start/end.
-`=Ch1E`|End of the first chapter.
-`=Ch(Chapter 1)S`|Start of the chapter named "Chapter 1".
-`=Ch(op*)`|A chapter that starts with "op" (case-insensitive).
-`=Ch(/^op/i)`|A chapter that starts with 'op' (case-insensitive).
-`=Ch(/Preview/)S`|The start of a chapter that contains 'Preview' (case-sensitive).
-`=C@Ch-1S + 1:00`|Create a credits marker 1 minute after the start of the last chapter.
-`=1:00`|1 minute.
-`=60000`|1 minute.
-
-</details>
+Timestamps can also be calculated from other markers and chapters with expressions that start with `=`, like `=I1E` (the end of the first intro) or `=C@Ch-1S + 1:00` (a credits marker one minute after the start of the last chapter). See [Expression Syntax](expression-syntax) for the full syntax.
 
 
 ## Editing Shortcuts
@@ -198,6 +187,14 @@ Key|Description|`Shift+Key`|`Alt+Key`|`Alt+Shift+Key`
 `t`|Show/hide thumbnails|-|-|-
 
 `+`/`-` are the "big" modifiers, and `Shift` makes them bigger. Similarly, `]`/`[` are "small" modifiers, and `Shift` makes them smaller. `Alt` always multiplies by 5.
+
+A few notes:
+
+* `i`, `c`, `a`, and `t` only work when editing a marker in a marker table, not in bulk actions.
+* In an [expression](expression-syntax) (a timestamp that starts with `=`), `-` and `=` are needed to type the expression itself, so they're replaced with `o` and `p`.
+* `Enter` refreshes the preview thumbnail, `Ctrl+Enter` or `Shift+Enter` saves the marker, and `Escape` cancels the add/edit.
+
+Outside of a marker edit, `/` jumps to the search box.
 
 ## Navigation Shortcuts
 
@@ -237,7 +234,7 @@ In addition to standard tab-based navigation, the following shortcuts are availa
 <td>Hide marker table</td>
 <td>Hide all marker tables</td>
 </tr>
-</tr>
+<tr>
 <td>Right Arrow</td>
 <td>Show marker table</td>
 <td>Show all marker tables</td>
@@ -280,24 +277,20 @@ In addition to standard tab-based navigation, the following shortcuts are availa
 <td>Jump to last focusable item</td>
 <td>Jump to last visible table</td>
 </tr>
+<tr>
 <td>Left Arrow</td>
 <td>Previous row input</td>
 <td>Jump to first row input</td>
 </tr>
-</tr>
+<tr>
 <td>Right Arrow</td>
 <td>Next row input</td>
-<td>Jump to Last row input</td>
+<td>Jump to last row input</td>
 </tr>
 </tbody>
 </table>
 
 <sup>1. If a dropdown is currently focused, goes to the next/previous row, as a normal up/down changes the selected option.</sup>
-
-### Negative Timestamps
-
-In most scenarios, negative timestamps can also be used to indicate an offset from the end of an episode. E.g. if you want to bulk add a Credits marker to a season that covers the last 30 seconds of the episode, you could enter `-0:30` for the start time and `-0` for the end time.
-
 
 ## Settings Dialog
 
@@ -307,7 +300,7 @@ There are several client-side settings that can be configured by clicking on the
 
 ### Server Actions
 
-In the top-right of the settings dialog, there are three icons
+In the top-right of the settings dialog, there are three icons, or four if [authentication](configuration#authentication-settings) is enabled.
 
 #### Pause Server
 
@@ -315,13 +308,25 @@ The left-most icon will pause the application (after confirmation). If you play 
 
 ![UnpauseServer](https://user-images.githubusercontent.com/7410989/182750041-e0b3a9b2-b5ce-421c-b1a0-12e908d4677e.png)
 
+The server can also pause itself after a period of inactivity, if [auto-suspend](configuration#auto-suspend) is enabled.
+
+Pausing isn't available while [Detached Mode](detached-mode) is active, since Marker Editor is already disconnected from Plex's database.
+
 #### Restart Server
 
-If you want to restart the server (e.g. if you changed `config.json` and want to reload with the new settings, or Plex was running at the same time (not recommended) and some new items were added), you can click the middle restart icon. After confirmation, the server will disconnect from everything, reload the configuration file, and start fresh.
+If you want to restart the server (e.g. if you changed `config.json` and want to reload with the new settings), you can click the middle restart icon. After confirmation, the server will disconnect from everything, reload the configuration file, and start fresh.
 
 #### Shutdown Server
 
-If you want to cleanly shut down the server, click the right-most icon. Note that Ctrl+C in the console window you used to start the application will also perform a clean shutdown.
+If you want to cleanly shut down the server, click the shutdown icon. Note that Ctrl+C in the console window you used to start the application will also perform a clean shutdown.
+
+#### Logout
+
+If [authentication](configuration#authentication-settings) is enabled, the last icon signs you out.
+
+### Detached Mode
+
+Clicking "Detached Mode" opens the Detached Mode dialog, where you can start, review, commit, or discard a Detached Mode session. See [Detached Mode](detached-mode).
 
 ### Dark Mode
 
@@ -375,11 +380,11 @@ Currently, this setting affects bulk actions (add, shift, delete) as well as add
 
 ### Log Level
 
-This will affect both the client and server log level. If something isn't working as expected and you want to debug an issue, or just want to get more details about what the application is doing, you can set it to `Verbose` (or if you want too much information, `TMI`). Or if you don't want log messages cluttering your console windows you can set it to `Warn` or `Error`. For most people, the default of `Info` is fine.
+This sets the log level of the browser's developer console. The server's log level is set separately, in [Server Settings](configuration#log-level). If something isn't working as expected and you want to debug an issue, or just want to get more details about what the application is doing, you can set it to `Verbose` (or if you want too much information, `TMI`). Or if you don't want log messages cluttering your console windows you can set it to `Warn` or `Error`. For most people, the default of `Info` is fine.
 
 ### Server Settings
 
-Clicking "Server Settings" will display the server settings dialog, allowing you change core server configuration settings, as outlined in [Marker Editor Configuration](configuration#main-settings).
+Clicking "Server Settings" will display the server settings dialog, allowing you to change core server configuration settings, as outlined in [Marker Editor Configuration](configuration#main-settings).
 
 ## Bulk Operations
 
@@ -422,7 +427,7 @@ With the bulk add dialog, you can add a marker with the given timestamp to all e
 
 * **Overwrite**: If any added marker conflicts with existing markers, delete the existing markers. This can be helpful in cases where Plex's autogenerated markers are incorrect, and you want to essentially combine a bulk delete with a bulk add. The customization table will look the same as the Fail table above, except the overlapping markers will be deleted when you attempt to apply the operation.
 
-* **Merge**: If any added markers conflict with existing markers, merge them with into the existing markers. In the customization table, the start/end time will be adjusted to display the merged marker bounds, and shown in yellow.
+* **Merge**: If any added markers conflict with existing markers, merge them into the existing markers. In the customization table, the start/end time will be adjusted to display the merged marker bounds, and shown in yellow.
 
     <details>
     <summary>Expand to view overlap warning example</summary>
@@ -442,7 +447,7 @@ With the bulk add dialog, you can add a marker with the given timestamp to all e
     </details>
     <br>
 
-In all three cases, if a start/end time is yellow/red, hovering over the timestamp will display a tooltip indicating what marker(s) conflict with the bulk add.
+In all of these cases, if a start/end time is yellow/red, hovering over the timestamp will display a tooltip indicating what marker(s) conflict with the bulk add.
 
 ### Bulk Add (From Chapters)
 
@@ -454,7 +459,7 @@ The Baseline episode will be used to calculate markers for everything else in th
 
 1. Most confident - the episode has a chapter name that matches the currently selected chapter in the baseline. These episodes will be highlighted in green in the customization table.
 2. Moderately confident - the episode has a partial match - either the start or end matches the name or timestamp of the baseline chapters. These will be highlighted yellow in the customization table.
-3. Low confidence - the episode has chapter data to compare, but a timestamp/name match could not be found. The chapter with the closest timestamp will be selected. These will also be highted yellow in the customization table.
+3. Low confidence - the episode has chapter data to compare, but a timestamp/name match could not be found. The chapter with the closest timestamp will be selected. These will also be highlighted yellow in the customization table.
 4. No confidence - the episode doesn't have any chapter data, so no comparisons can be made. Timestamps fall back to the baseline's chapter timestamps. These will be highlighted red in the customization table.
 
 In all the above cases, hovering over the title will show a tooltip explaining what calculation was done.
@@ -569,7 +574,7 @@ The following options are available at the library-level, accessible via 'Sectio
 
 ![SectionOptions](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/70e58882-a3e4-4661-9465-b33c1d83f8ba)
 
-Inside the 'More...' menu are the marker breakdown chart, marker import/export, and 'delete all markers':
+Inside the 'More...' menu are the marker breakdown chart, marker import/export, [Detached Mode](detached-mode), and 'delete all markers':
 
 ![SectionOptionsMenu](https://github.com/user-attachments/assets/0e760dba-9fda-4e9f-a7b6-33507168e280)
 
@@ -599,7 +604,7 @@ Another feature of the Marker Editor is a high-level breakdown of marker counts 
 
 ### Import/Export
 
-Version 2.2 introduced basic import/export functionality, allowing you to save all markers in your database to a file that can then be imported at a later date. The import/export menu is also in the 'More...' menu.
+Import/export allows you to save all markers in your database to a file that can then be imported at a later date. The import/export options are in the 'More...' menu.
 
 The exported markers are tied to the movie's/episode's GUID, meaning that you could export markers from one server and import them into another server, as long as both servers/libraries used the same agent. 
 
@@ -622,7 +627,7 @@ There are three fields to fill out:
 * **Apply to all libraries**: This checkbox controls whether the markers in the imported file should be applied to all libraries or just the currently selected one. As mentioned above, the markers are tied to a Plex GUID, so as long as libraries are using the same agent, they can be applied to all libraries of the same type.
 * **Conflict Resolution Type**: This determines what to do when markers in the imported file conflict with existing markers. These options behave the same as the purged marker restoration options listed [below](#resolve-strategy).
 
-Once everything is in place, click 'Import' to import the markers. If the operation succeeded, you'll be taken to a screen summarizing what happened:
+Once everything is in place, click 'Import' to import the markers. Rows in the file that aren't valid markers (e.g. an unknown marker type, or a start that isn't before the end) are skipped and counted as ignored, instead of failing the whole import. If the operation succeeded, you'll be taken to a screen summarizing what happened:
 
 ![ImportSuccess](https://github.com/danrahn/MarkerEditorForPlex/assets/7410989/315b6274-280d-4b0d-956d-d57d7ea4d9e6)
 
@@ -635,7 +640,7 @@ If you want to delete all markers from a section, custom or otherwise, you can s
 
 Because of its destructive nature, you must type `DELETE` into the text field before confirming the action. A dropdown is also provided, allowing you to delete all markers, or just a specific marker type.
 
-One thing to note, however, is that this _won't_ get rid of Plex's intro detection data that is stored in the blobs database and as `extra_data` in the `media_parts` table of the main database. So for now, if you're hoping to delete all markers and start intro analysis from scratch, you'll have to do that yourself by running some variation of the following on your blobs database:
+One thing to note, however, is that this _won't_ get rid of Plex's intro detection data that is stored in the blobs database, or (unless [Write Extra Data](configuration#write-extra-data) is enabled) as `extra_data` in the `media_parts` table of the main database. So for now, if you're hoping to delete all markers and start intro analysis from scratch, you'll have to do that yourself by running some variation of the following on your blobs database:
 
 ```sql
 DELETE FROM blobs WHERE blob_type=5;
@@ -645,7 +650,7 @@ That will delete all intro detection data for all episodes in your server, allow
 
 ## Purged/Re-Added Markers
 
-Unfortunately, there are some scenarios that will cause Plex to reset markers for an item (remove added markers, reset edited markers, and re-add deleted markers). Reanalyzing a season, or adding a new episode to an existing season will reset the markers for that season. Similarly, analyzing a movie will wipe out customizations for that movie. This application tries to account for this by recording all user actions in a separate database, and on app boot checking those actions against all markers in the Plex Database.
+Unfortunately, there are some scenarios that will cause Plex to reset markers for an item (remove added markers, reset edited markers, and re-add deleted markers). Reanalyzing a season, or adding a new episode to an existing season will reset the markers for that season. Similarly, analyzing a movie will wipe out customizations for that movie. This application tries to account for this by recording all user actions in a separate database, and checking those actions against the markers in the Plex database at startup and each time you load a library. Markers that Plex resets while Marker Editor is running are picked up without a restart.
 
 > **Note**: Library-level purged marker detection is only available if [`extendedMarkerStats`](configuration#extended-marker-statistics) are enabled.
 
@@ -680,16 +685,17 @@ In the web app, a banner should appear when a new version is available:
 
 ![image](https://user-images.githubusercontent.com/7410989/189968268-0d450fc6-63c2-4795-a2dc-06b357911832.png)
 
-If you don't want to upgrade yet, choose when you want to be reminded next (if at all for this version), and 'Ignore for Now'. Otherwise, 'Go to Release' will take you to the latest release. To upgrade, first ensure the application isn't running. From there, the update process will depend on how you installed the application:
+If you don't want to upgrade yet, choose when you want to be reminded next (if at all for this version), and 'Ignore for Now'. Otherwise, 'Go to Release' will take you to the latest release. To upgrade, first shut down Marker Editor. From there, the update process depends on how you installed it. In every case, your configuration (`config.json`) and backup database (the `Backup` folder) are kept:
 
-* If you are on Windows and downloaded the executable, download the latest .zip release and extract the contents to the same folder that you extracted the previous release, overwriting all contents (your configuration and backup database won't be affected).
-* If you downloaded an archive of the source, similarly download the latest zip/tar.gz source and extract it to the same location as the previous release, overwriting all contents. To ensure a clean state, you can first delete everything except the `Backup` folder and `config.json`. After extracting the new release, run `npm install` to pick up any new dependencies/remove any old dependencies.
-* If you used `git clone`, you can checkout the latest tag indicated on the release page (replacing `v1.2.4` below with that tag):
+* **Pre-built package** (Windows, macOS, or Linux): delete the `node_modules` folder, then download the latest release for your platform and extract it to the same folder as the previous release, overwriting the existing files. On macOS and Linux, see [Installation](installation#pre-built-packages) if the new version won't start.
+* **Docker**: pull the new image (`docker pull danrahn/intro-editor-for-plex:latest`, or `docker compose pull`), then recreate the container. Your configuration and backups live in the `/Data` volume. See [Docker](docker#updating).
+* **Source download**: download the latest source .zip/.tar.gz and extract it to the same location as the previous release, overwriting all contents. To ensure a clean state, you can first delete everything except the `Backup` folder and `config.json`. Then run `npm install` to pick up any new dependencies and remove old ones. Check the release notes in case the required Node.js version changed.
+* **`git clone`**: check out the latest release's tag (replacing `v2.10.0` below with the tag shown on the release page), then run `npm install`:
 
       $ git pull
-      $ git checkout tags/v1.2.4
+      $ git checkout tags/v2.10.0
+      $ npm install
 
   If you want to create a permanent branch for the release:
 
-      $ git pull
-      $ git checkout tags/v1.2.4 -b v1.2.4
+      $ git checkout tags/v2.10.0 -b v2.10.0
